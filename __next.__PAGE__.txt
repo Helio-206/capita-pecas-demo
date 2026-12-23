@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/capita-pecas-demo/_next/static/chunks/11ayzuz2n_iqg.js"
+4:"/capita-pecas-demo/_next/static/chunks/40-0t254iu8qc.js"
+5:"/capita-pecas-demo/_next/static/chunks/00vyu1ywmspmk.js"
+6:"/capita-pecas-demo/_next/static/chunks/2qp7-ef-tbzvp.js"
+7:"/capita-pecas-demo/_next/static/chunks/1wp5kiqs--_a1.js"
+8:I[52553,["$3","$4","$5","$6","$7"],"PalcoMotor"]
+9:I[52356,["$3","$4","$5","$6","$7"],"CampoPesquisa"]
+a:I[76223,["$3","$4","$5","$6","$7"],"Cartaz"]
+b:I[75854,["$3","$4","$5","$6","$7"],"SuaViatura"]
+c:I[70042,["$3","$4","$5","$6","$7"],"Categorias"]
+d:I[3773,["$3","$4","$5","$6","$7"],"ComoChega"]
+e:I[24638,["$3","$4","$5","$6","$7"],"AALoja"]
+f:I[97367,["$3","$4","$5"],"OutletBoundary"]
+10:"$Sreact.suspense"
+14:"ViewportBoundary"
+15:I[97367,["$3","$4","$5"],"$14"]
+16:"MetadataBoundary"
+17:I[97367,["$3","$4","$5"],"$16"]
+18:I[27201,["$3","$4","$5"],"IconMark"]
+13:X
+1:[["children",{"s":"__PAGE__","h":128,"d":{"r":["$","$2","c",{"children":[[["$","$L8",null,{"children":[["$","h1",null,{"className":"lema","children":[["$","span",null,{"className":"lema__estreita","children":"Damos vida à sua"}]," ",["$","span",null,{"className":"lema__larga","children":"viatura"}]]}],["$","p",null,{"className":"mt-3 max-w-[34ch] text-[1.0625rem] leading-snug md:mt-5 md:text-[1.25rem]","children":"Motores, peças e acessórios. Escolha aqui e o pedido segue já escrito para o WhatsApp da loja."}],["$","$L9",null,{"className":"mt-4 md:mt-7"}]]}],["$","$La",null,{}],["$","$Lb",null,{}],["$","$Lc",null,{}],["$","$Ld",null,{}],["$","$Le",null,{}]],[["$","script","script-0",{"src":"/capita-pecas-demo/_next/static/chunks/2qp7-ef-tbzvp.js","async":true}],["$","script","script-1",{"src":"/capita-pecas-demo/_next/static/chunks/1wp5kiqs--_a1.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$13"}}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L15",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0f223d"}]]}],["$","$L17",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Capita Peças Comercial (demonstração)"}],["$","meta","1",{"name":"description","content":"Demonstração de loja digital: escolha a peça, diga qual é a viatura e o pedido segue já escrito para o WhatsApp da loja."}],["$","link","2",{"rel":"manifest","href":"/capita-pecas-demo/manifesto.webmanifest"}],["$","meta","3",{"name":"robots","content":"noindex, nofollow"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"property":"og:title","content":"Damos vida à sua viatura"}],["$","meta","6",{"property":"og:description","content":"Demonstração de loja digital: escolha a peça, diga qual é a viatura e o pedido segue já escrito para o WhatsApp da loja."}],["$","meta","7",{"property":"og:site_name","content":"Capita Peças (demonstração)"}],["$","meta","8",{"property":"og:locale","content":"pt_AO"}],["$","meta","9",{"property":"og:image","content":"https://helio-206.github.io/capita-pecas-demo/partilha.jpg"}],["$","meta","10",{"property":"og:image:width","content":"1200"}],["$","meta","11",{"property":"og:image:height","content":"630"}],["$","meta","12",{"property":"og:image:alt","content":"Motor dentro da engrenagem vermelha da Capita Peças"}],["$","meta","13",{"property":"og:type","content":"website"}],["$","meta","14",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","15",{"name":"twitter:title","content":"Damos vida à sua viatura"}],["$","meta","16",{"name":"twitter:description","content":"Demonstração de loja digital: escolha a peça, diga qual é a viatura e o pedido segue já escrito para o WhatsApp da loja."}],["$","meta","17",{"name":"twitter:image","content":"https://helio-206.github.io/capita-pecas-demo/partilha.jpg"}],["$","meta","18",{"name":"twitter:image:alt","content":"Motor dentro da engrenagem vermelha da Capita Peças"}],["$","meta","19",{"name":"twitter:image:width","content":"1200"}],["$","meta","20",{"name":"twitter:image:height","content":"630"}],["$","link","21",{"rel":"icon","href":"/capita-pecas-demo/icone.svg","type":"image/svg+xml"}],["$","link","22",{"rel":"icon","href":"/capita-pecas-demo/icone-192.png","sizes":"192x192"}],["$","link","23",{"rel":"apple-touch-icon","href":"/capita-pecas-demo/icone-180.png"}],["$","$L18","24",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@19","v":null,"s":"$13"}},"u":"$@1a","b":"X3TU5wBKTuSPFotRoaxTx"}
+11:null
+1a:true
+13:300
+13:C
+19:"$undefined"
+12:"$undefined"
