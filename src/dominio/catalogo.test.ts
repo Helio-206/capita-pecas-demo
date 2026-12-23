@@ -1,6 +1,9 @@
 import { describe, expect, test } from "vitest";
-import { contarPorCategoria, escreverFiltros, filtrosVazios, lerFiltros, ordensDisponiveis, procurar } from "./catalogo";
+import { contarPorCategoria, escreverFiltros, filtrosVazios, lerFiltros, ordensDisponiveis, paginaDaPeca, procurar } from "./catalogo";
 import type { Catalogo, Produto } from "./esquemas";
+import { interpretarPesquisa } from "./viatura";
+import catalogoDoSite from "#dados/catalogo.json";
+import viaturas from "#dados/viaturas.json";
 
 const base = { resumo: "", descricao: "", sinais: [], confirmar: [], sinonimos: [], imagens: ["x"], preco: null, precoPublicadoEm: null, origem: "exemplo", viaturas: [], destaque: false } as const;
 const p = (d: Partial<Produto> & Pick<Produto, "id" | "nome" | "categoria" | "tipo" | "referencia">): Produto => ({ ...base, sinais: [], confirmar: [], sinonimos: [], imagens: ["x"], viaturas: [], ...d });
@@ -25,7 +28,9 @@ describe("procurar", () => {
     expect(ids({ q: "BOMBA AGUA" })).toEqual(["bomba"]);
   });
   test("encontra pelo nome que se usa na oficina", () => {
-    expect(ids({ q: "calcos" })).toEqual(["pastilhas"]);
+    const r = procurar(catalogo, { ...filtrosVazios, q: "calcos" });
+    expect(r.produtos.map((x) => x.id)).toEqual(["pastilhas"]);
+    expect(r.aproximado).toBe(false);
   });
   test("encontra pela referência, mesmo incompleta", () => {
     expect(ids({ q: "trv-02" })).toEqual(["pastilhas"]);
@@ -33,8 +38,9 @@ describe("procurar", () => {
   test("o nome pesa mais do que a descrição", () => {
     expect(ids({ q: "pastilhas" })).toEqual(["pastilhas", "disco"]);
   });
-  test("todas as palavras têm de bater certo", () => {
-    expect(ids({ q: "disco agua" })).toEqual([]);
+  test("se há artigos com todas as palavras, só aparecem esses", () => {
+    expect(ids({ q: "disco travão" })).toEqual(["disco"]);
+    expect(ids({ q: "bomba agua" })).toEqual(["bomba"]);
   });
   test("singular e plural são a mesma procura", () => {
     expect(ids({ q: "pastilha" })[0]).toBe("pastilhas");
@@ -45,6 +51,28 @@ describe("procurar", () => {
     expect(r.produtos[0]?.id).toBe("pastilhas");
     expect(r.aproximado).toBe(true);
     expect(procurar(catalogo, { ...filtrosVazios, q: "pastilhas" }).aproximado).toBe(false);
+  });
+  test("numa palavra curta, uma letra trocada é outra palavra: “cabo” não é “cubo”", () => {
+    const comCubo = { ...catalogo, produtos: [p({ id: "rolamento", nome: "Rolamento de roda", categoria: "travoes", tipo: "discos", referencia: "R", sinonimos: ["cubo"] })] };
+    expect(procurar(comCubo, { ...filtrosVazios, q: "cubo" }).produtos).toHaveLength(1);
+    expect(procurar(comCubo, { ...filtrosVazios, q: "cabo" }).produtos).toHaveLength(0);
+  });
+  test("quem procura “turbo” chega ao motor a gasóleo, não a um tubo", () => {
+    expect(procurar(catalogoDoSite as unknown as Catalogo, { ...filtrosVazios, q: "turbo" })).toMatchObject({ aproximado: false, produtos: [{ id: "motor-gasoleo" }] });
+  });
+  test("havendo a palavra certa, não junta peças com um nome parecido: “sensor abs” não traz o kit do tensor", () => {
+    expect(procurar(catalogoDoSite as unknown as Catalogo, { ...filtrosVazios, q: "sensor abs" }).produtos.map((x) => x.id)).toEqual(["sensor-temperatura"]);
+  });
+  test.each([
+    ["junta da colaça", "junta-cabeca"],
+    ["colaça", "cabeca-motor"],
+    ["capas de biela", "casquilhos"],
+    ["pivot", "braco-suspensao"],
+    ["cardan", "semi-eixo"],
+    ["motor de partida", "motor-arranque"],
+  ])("o nome de oficina “%s” chega à peça certa", (q, id) => {
+    const r = procurar(catalogoDoSite as unknown as Catalogo, { ...filtrosVazios, q });
+    expect([r.produtos[0]?.id, r.aproximado, r.parcial]).toEqual([id, false, false]);
   });
   test("filtra por categoria e por tipo de peça ao mesmo tempo", () => {
     expect(ids({ categoria: "travoes" })).toEqual(["disco", "pastilhas"]);
@@ -67,6 +95,44 @@ describe("procurar", () => {
     const antes = catalogo.produtos.map((x) => x.id);
     ids({ ordem: "nome" });
     expect(catalogo.produtos.map((x) => x.id)).toEqual(antes);
+  });
+});
+
+describe("procurar com palavras a mais", () => {
+  test("um pormenor que o catálogo não tem não esconde a peça, e o resultado diz que é parcial", () => {
+    for (const q of ["pastilhas da frente", "pastilhas dianteiras", "pastilhas d4d", "pastilhas novas originais"]) {
+      const r = procurar(catalogo, { ...filtrosVazios, q });
+      expect([q, r.produtos.map((x) => x.id), r.parcial]).toEqual([q, ["pastilhas"], true]);
+    }
+    expect(procurar(catalogo, { ...filtrosVazios, q: "pastilhas de travão" }).parcial).toBe(false);
+  });
+  test("a peça pedida manda: uma palavra desconhecida no início não traz artigos ao calhas", () => {
+    expect(ids({ q: "espelho do travão" })).toEqual([]);
+    expect(ids({ q: "espelho direito" })).toEqual([]);
+  });
+  test("só pormenores não chegam para procurar", () => {
+    expect(ids({ q: "novo original" })).toEqual([]);
+  });
+  test("com um erro de escrita e um pormenor ainda encontra", () => {
+    expect(procurar(catalogo, { ...filtrosVazios, q: "pastilias dianteiras" })).toMatchObject({ produtos: [{ id: "pastilhas" }], parcial: true });
+  });
+  test("ficam os artigos que batem certo em mais palavras", () => {
+    expect(ids({ q: "disco de travão ventilado" })).toEqual(["disco"]);
+  });
+
+  test.each([
+    ["amortecedor dianteiro hilux", "amortecedor"], ["amortecedor da frente", "amortecedor"], ["amortecedor traseiro esquerdo", "amortecedor"],
+    ["pastilhas da frente", "pastilhas-travao"], ["pastilhas hilux d4d", "pastilhas-travao"], ["filtro de oleo hilux 2.5", "filtro-oleo"],
+    ["radiador automatico", "radiador"], ["bomba de agua original", "bomba-agua"], ["motor hilux usado", "motor-gasolina"], ["motor 2kd", "motor-gasolina"],
+    ["alternador 12v", "alternador"], ["farol direito", "lampada-farol"], ["lampada h7", "lampada-farol"], ["bateria 70ah", "bateria"],
+    ["embraiagem completa", "kit-embraiagem"], ["kit embraiagem hiace", "kit-embraiagem"], ["jante 17", "jante"], ["jantes hilux 17", "jante"],
+    ["vela iridium", "velas-ignicao"], ["sensor abs", "sensor-temperatura"], ["disco de travao traseiro prado 2012", "disco-travao"], ["quero saber o preço do radiador", "radiador"],
+  ])("no catálogo do site, “%s” encontra a peça", (frase, id) => {
+    const { termos } = interpretarPesquisa(frase, viaturas.marcas);
+    expect(procurar(catalogoDoSite as Catalogo, { ...filtrosVazios, q: termos }).produtos[0]?.id).toBe(id);
+  });
+  test.each(["espelho", "espelho do motor", "retrovisor direito", "autorádio"])("no catálogo do site, “%s” não traz outra coisa", (frase) => {
+    expect(procurar(catalogoDoSite as Catalogo, { ...filtrosVazios, q: frase }).produtos).toEqual([]);
   });
 });
 
@@ -100,5 +166,14 @@ describe("filtros no endereço", () => {
   });
   test("corta pesquisas absurdamente compridas", () => {
     expect(lerFiltros(new URLSearchParams({ q: "a".repeat(500) }), catalogo.categorias).q).toHaveLength(80);
+  });
+});
+
+describe("paginaDaPeca", () => {
+  test("leva à página da peça", () => {
+    expect(paginaDaPeca(catalogo.produtos, { id: catalogo.produtos[0]!.id, categoria: "travoes" })).toBe(`/pecas/${catalogo.produtos[0]!.id}/`);
+  });
+  test("se a loja retirou a peça, leva à categoria dela em vez de a uma página que não existe", () => {
+    expect(paginaDaPeca(catalogo.produtos, { id: "cambota", categoria: "motor-por-dentro" })).toBe("/catalogo/motor-por-dentro/");
   });
 });

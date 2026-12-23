@@ -259,7 +259,8 @@
       ],
       "sinonimos": [
         "motor diesel",
-        "motor"
+        "motor",
+        "turbo"
       ],
       "imagens": [
         "motor_diesel",
@@ -291,7 +292,8 @@
       ],
       "sinonimos": [
         "culassa",
-        "cabeçote"
+        "cabeçote",
+        "colaça"
       ],
       "imagens": [
         "cabeca_motor",
@@ -323,7 +325,8 @@
       ],
       "sinonimos": [
         "junta da culassa",
-        "junta do cabeçote"
+        "junta do cabeçote",
+        "junta da colaça"
       ],
       "imagens": [
         "junta_cabeca",
@@ -517,7 +520,8 @@
       "sinonimos": [
         "bronzes",
         "bronzinas",
-        "meias-luas"
+        "meias-luas",
+        "capas de biela"
       ],
       "imagens": [
         "casquilhos",
@@ -527,7 +531,7 @@
       "precoPublicadoEm": null,
       "origem": "exemplo",
       "viaturas": [],
-      "destaque": true
+      "destaque": false
     },
     {
       "id": "bloco-motor",
@@ -997,7 +1001,8 @@
         "bandeja",
         "triângulo",
         "braço oscilante",
-        "rótula"
+        "rótula",
+        "pivot"
       ],
       "imagens": [
         "braco_suspensao",
@@ -1040,7 +1045,7 @@
       "precoPublicadoEm": null,
       "origem": "anunciado",
       "viaturas": [],
-      "destaque": false
+      "destaque": true
     },
     {
       "id": "rolamento-roda",
@@ -1159,7 +1164,8 @@
         "junta homocinética",
         "homocinética",
         "transmissão",
-        "fole"
+        "fole",
+        "cardan"
       ],
       "imagens": [
         "semi_eixo",
@@ -1251,7 +1257,8 @@
         "Furos de fixação e lado de montagem"
       ],
       "sinonimos": [
-        "arranque"
+        "arranque",
+        "motor de partida"
       ],
       "imagens": [
         "motor_arranque",

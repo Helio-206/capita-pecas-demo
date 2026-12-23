@@ -34,6 +34,13 @@ describe("criarArmazem", () => {
     expect(a.definir({ n: 9 })).toBe(false);
     expect(a.obter()).toEqual({ n: 9 });
   });
+  test("um valor que a leitura seguinte deitaria fora não se grava nem apaga o que lá estava", () => {
+    const m = memoria(); const a = criarArmazem({ chave: "a", esquema, inicial, memoria: () => m });
+    a.definir({ n: 3 });
+    expect(a.definir({ n: "três" } as never)).toBe(false);
+    expect(a.obter()).toEqual({ n: 3 });
+    expect(m.dados.a).toBe('{"n":3}');
+  });
   test("no servidor devolve sempre o valor inicial", () => {
     const a = criarArmazem({ chave: "a", esquema, inicial, memoria: () => memoria({ a: '{"n":7}' }) });
     expect(a.obterServidor()).toEqual(inicial);

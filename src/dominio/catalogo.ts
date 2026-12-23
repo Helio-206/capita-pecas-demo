@@ -3,7 +3,8 @@ import { distancia, normalizar, palavras } from "./texto";
 
 export type Ordem = "relevancia" | "nome" | "nome-desc" | "preco" | "preco-desc";
 export type Filtros = { q: string; categoria: string; tipo: string; ordem: Ordem };
-export type Resultado = { produtos: Produto[]; aproximado: boolean };
+/** `aproximado`: há um erro de escrita. `parcial`: a peça existe, mas o catálogo não tem algum pormenor pedido ("dianteiro", "70ah"). */
+export type Resultado = { produtos: Produto[]; aproximado: boolean; parcial: boolean };
 
 export const filtrosVazios: Filtros = { q: "", categoria: "", tipo: "", ordem: "relevancia" };
 
@@ -26,6 +27,15 @@ function raiz(palavra: string): string {
   if (palavra.length < 4 || /\d/.test(palavra)) return palavra;
   return palavra.replace(/(oes|aes)$/, "ao").replace(/res$/, "r").replace(/s$/, "");
 }
+
+/** O que as pessoas acrescentam ao nome da peça. O vendedor confirma na conversa, por isso não a esconde. */
+const PORMENORES = new Set(
+  `dianteiro dianteira traseiro traseira frente frontal tras esquerdo esquerda direito direita lado cima baixo superior inferior interior exterior
+  novo nova usado usada original genuino barato barata bom boa jogo kit par conjunto completo completa automatico manual
+  ola dia tarde noite quero queria preciso procuro gostava saber ver tem ter ha qual quanto custa preco valor orcamento urgente favor meu minha carro viatura`
+    .split(/\s+/).map(raiz),
+);
+const essencial = (palavra: string) => !/\d/.test(palavra) && !PORMENORES.has(raiz(palavra));
 
 type Ficha = { referencia: string; nome: string[]; outros: string[]; familia: string[]; texto: string[] };
 
@@ -54,7 +64,7 @@ function pontos(termo: string, f: Ficha): number {
 
 function pontosParecidos(termo: string, f: Ficha): number {
   const r = raiz(termo);
-  if (r.length < 4) return 0;
+  if (r.length < 5) return 0; // Numa palavra curta, uma letra trocada já é outra peça: cabo e cubo.
   const folga = r.length >= 8 ? 2 : 1;
   const perto = (lista: string[]) => lista.some((p) => Math.abs(p.length - r.length) <= folga && distancia(p, r) <= folga);
   return perto(f.nome) ? 30 : perto(f.outros) ? 20 : perto(f.familia) ? 10 : 0;
@@ -65,6 +75,7 @@ export function procurar({ categorias, produtos }: Pick<Catalogo, "categorias" |
   const termos = palavras(filtros.q);
   let encontrados = universo;
   let aproximado = false;
+  let parcial = false;
 
   if (termos.length) {
     const fichas = universo.map((p) => ({ p, f: fichar(p, categorias) }));
@@ -80,8 +91,27 @@ export function procurar({ categorias, produtos }: Pick<Catalogo, "categorias" |
       encontrados = classificar((t, f) => pontos(t, f) || pontosParecidos(t, f));
       aproximado = encontrados.length > 0;
     }
+    if (!encontrados.length) {
+      encontrados = semPormenores(fichas, termos.filter(essencial));
+      parcial = encontrados.length > 0;
+    }
   }
-  return { produtos: ordenar(encontrados, filtros.ordem), aproximado };
+  return { produtos: ordenar(encontrados, filtros.ordem), aproximado, parcial };
+}
+
+/** A primeira palavra diz que peça é e tem de estar no nome. Das outras, contam as que baterem certo. */
+function semPormenores(fichas: { p: Produto; f: Ficha }[], termos: string[]): Produto[] {
+  const [peca, ...resto] = termos;
+  if (!peca) return [];
+  // Só se há um erro de escrita é que interessam as parecidas: "sensor" não é "tensor".
+  const certas = fichas.filter(({ f }) => pontos(peca, f) >= 40);
+  const candidatos = (certas.length ? certas : fichas.filter(({ f }) => pontosParecidos(peca, f) >= 20))
+    .map(({ p, f }) => {
+      const notas = resto.map((t) => pontos(t, f) || pontosParecidos(t, f));
+      return { p, certas: notas.filter(Boolean).length, total: notas.reduce((a, b) => a + b, pontos(peca, f) || pontosParecidos(peca, f)) };
+    });
+  const melhor = Math.max(0, ...candidatos.map((c) => c.certas));
+  return candidatos.filter((c) => c.certas === melhor).sort((a, b) => b.total - a.total).map((c) => c.p);
 }
 
 function ordenar(produtos: Produto[], ordem: Ordem): Produto[] {
@@ -123,3 +153,7 @@ export function escreverFiltros(filtros: Filtros): string {
   }
   return params.toString();
 }
+
+/** A página da peça ou, se a loja a retirou do catálogo, a da categoria dela. */
+export const paginaDaPeca = (produtos: Pick<Produto, "id">[], { id, categoria }: Pick<Produto, "id" | "categoria">): string =>
+  produtos.some((p) => p.id === id) ? `/pecas/${id}/` : `/catalogo/${categoria}/`;

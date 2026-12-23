@@ -7,7 +7,7 @@ import { Logo } from "./marca/Logo";
 export function Rodape() {
   return (
     <footer className="em-escuro bg-tinta text-branco">
-      <div className="margens grid gap-x-10 gap-y-9 pt-12 pb-10 md:grid-cols-[1.3fr_1.6fr_1fr] md:pt-16">
+      <div className="margens grid grid-cols-1 gap-x-10 gap-y-9 pt-12 pb-10 md:grid-cols-[1.3fr_1.6fr_1fr] md:pt-16">
         <div className="flex flex-col items-start gap-5">
           <Logo claro className="h-20 w-auto" />
           <Morada className="leading-relaxed" />
@@ -15,7 +15,7 @@ export function Rodape() {
         </div>
         <nav aria-label="Catálogo, no rodapé">
           <h2 className="mb-2 font-bold">Catálogo</h2>
-          <ul className="grid grid-cols-2 gap-x-6">
+          <ul className="duas-colunas gap-x-6 [--minimo:7rem]">
             {catalogo.categorias.map((c) => (
               <li key={c.id}>
                 <Link href={`/catalogo/${c.id}/`} className="flex min-h-11 items-center leading-tight hover:underline">{c.nome}</Link>

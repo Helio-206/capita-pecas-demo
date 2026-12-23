@@ -37,7 +37,7 @@ Pedido CP-231226-7K4M
 3. Bomba de direcção
    Quantidade: 1
    Referência gravada na peça: 44310-0K010
-Soma dos preços vistos no site: 70.000,00 Kz, mais 2 artigos por orçamentar
+Soma dos preços do site: 70.000,00 Kz, mais 3 artigos por orçamentar
 
 *Viatura*
 Suzuki Celerio 2016, gasolina
@@ -62,7 +62,7 @@ Preciso até sábado.`);
     expect(t).not.toContain("Soma dos preços");
   });
   test("levantar na loja", () => {
-    expect(mensagemEncomenda({ encomenda: { ...encomenda, entrega: { modo: "loja", zona: "" } }, viatura, produtos })).toContain("*Entrega*\nLevanto na loja, no Golfe 1");
+    expect(mensagemEncomenda({ encomenda: { ...encomenda, entrega: { modo: "loja", zona: "" } }, viatura, produtos })).toMatch(/\*Entrega\*\nLevanto na loja\n/);
   });
   test("o que a pessoa escreve não estraga a formatação da mensagem", () => {
     const t = mensagemEncomenda({ encomenda: { ...encomenda, nome: "*Ana*\n\n_Paulo_ ~x~ `y`" }, viatura, produtos });

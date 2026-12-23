@@ -20,7 +20,7 @@ export function PecaForaDoCatalogo() {
       </button>
       <div id={`${id}-livre`} className="abre" data-aberto={aberta} inert={!aberta}>
         <div>
-          <form noValidate className="cantos-suaves mt-2 mb-1 grid gap-4 rounded-peca bg-branco p-4 sm:grid-cols-2" onSubmit={(e) => {
+          <form noValidate className="cantos-suaves mt-2 mb-1 grid grid-cols-1 gap-4 rounded-peca bg-branco p-4 sm:grid-cols-2" onSubmit={(e) => {
             e.preventDefault();
             if (descricao.trim().length < 2) { setErro("Escreva que peça é, por exemplo “espelho esquerdo”."); primeiro.current?.focus(); return; }
             adicionarPecaLivre({ descricao, referencia });

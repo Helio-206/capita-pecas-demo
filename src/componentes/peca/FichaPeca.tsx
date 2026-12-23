@@ -9,6 +9,7 @@ import { textoPreco } from "@/dominio/preco";
 import { adicionar, mudarQuantidade, retirar } from "@/estado/accoes";
 import { useCatalogo, useEncomenda, useLoja, useViatura } from "@/estado/loja";
 import { CartaoPeca } from "../catalogo/CartaoPeca";
+import { ultimoBotao, useFocoNaTroca } from "../foco";
 import { Icone } from "../Icone";
 import { Quantidade } from "../Quantidade";
 import { FormularioViatura } from "../viatura/FormularioViatura";
@@ -23,12 +24,13 @@ export function FichaPeca({ id, inicial }: { id: string; inicial?: Produto }) {
   const encomenda = useEncomenda();
   const galeria = useRef<HTMLDivElement>(null);
   const [indicar, setIndicar] = useState(false);
+  const linha = encomenda.linhas.find((l) => l.chave === `produto:${id}`);
+  const foco = useFocoNaTroca(Boolean(linha), ultimoBotao);
 
   const produto = catalogo.produtos.find((p) => p.id === id) ?? inicial;
   if (!produto) return <PecaRetirada />;
 
   const categoria = catalogo.categorias.find((c) => c.id === produto.categoria);
-  const linha = encomenda.linhas.find((l) => l.chave === `produto:${produto.id}`);
   const compatibilidade = avaliarCompatibilidade(produto, viatura);
   const whatsapp = loja.telefones.find((t) => t.whatsapp) ?? loja.telefones[0]!;
   const consulta = ligacaoWhatsApp(loja.indicativo, whatsapp.numero, mensagemConsulta({ peca: produto.nome, referencia: produto.referencia, viatura, notas: "" }));
@@ -43,25 +45,25 @@ export function FichaPeca({ id, inicial }: { id: string; inicial?: Produto }) {
         </Link>
       </nav>
 
-      <div className="mt-1 grid gap-6 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+      <div className="mt-1 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
         <div ref={galeria} className="md:sticky md:top-[calc(var(--topo)+1rem)] md:self-start"><Galeria produto={produto} /></div>
 
-        <div className="flex flex-col">
-          <h1 className="titulo text-[2.25rem] lg:text-[3.25rem]">{produto.nome}</h1>
+        <div className="flex min-w-0 flex-col">
+          <h1 className="titulo text-[2.25rem] wrap-anywhere lg:text-[3.25rem]">{produto.nome}</h1>
           <p className="mt-2 text-[1.0625rem] text-tinta-2">{produto.resumo}</p>
           <div className="algarismos mt-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <p className="text-[1.5rem] leading-tight font-bold">{textoPreco(produto.preco)}</p>
             <p className="text-tinta-2">Referência {produto.referencia}</p>
           </div>
 
-          <div className={`mt-5 flex flex-col gap-2.5 sm:flex-row md:flex-col ${linha ? "" : "xl:flex-row"}`}>
+          <div {...foco} className={`mt-5 flex flex-col gap-2.5 sm:flex-row md:flex-col ${linha ? "" : "xl:flex-row"}`}>
             {linha ? (
-              <div className="flex flex-1 items-center gap-3">
+              <div className="flex flex-1 flex-wrap items-center gap-3">
                 <Quantidade valor={linha.quantidade} nome={produto.nome} aoMudar={(n) => mudarQuantidade(linha.chave, n)} aoRetirar={() => retirar(linha.chave, produto.nome)} className="h-13 px-1" />
                 <Link href="/encomenda/" className="botao botao-vermelho flex-1 px-4 whitespace-nowrap">Ver encomenda</Link>
               </div>
             ) : (
-              <button type="button" className="botao botao-vermelho flex-1" onClick={() => { voarParaEncomenda(galeria.current); adicionar(produto.id); }}>
+              <button type="button" className="botao botao-vermelho flex-1" onClick={() => { voarParaEncomenda(galeria.current); adicionar(produto); }}>
                 <Icone nome="mais" className="size-5" />
                 Juntar à encomenda
               </button>
@@ -75,13 +77,13 @@ export function FichaPeca({ id, inicial }: { id: string; inicial?: Produto }) {
           <div className="cantos-suaves mt-5 rounded-peca bg-branco p-4">
             <div className="flex gap-3">
               <Icone nome="viatura" className="mt-0.5" />
-              <p className="flex-1 leading-snug font-medium">{compatibilidade.texto}</p>
+              <p className="min-w-0 flex-1 leading-snug font-medium wrap-anywhere">{compatibilidade.texto}</p>
             </div>
             <button type="button" onClick={() => setIndicar((v) => !v)} aria-expanded={indicar} aria-controls="viatura-da-peca" className="ligacao mt-1 ml-9 min-h-11">
               {indicar ? "Fechar" : compatibilidade.estado === "sem-viatura" ? "Indicar a minha viatura" : "Mudar viatura"}
             </button>
             <div id="viatura-da-peca" className="abre" data-aberto={indicar} inert={!indicar}>
-              <div><FormularioViatura className="pt-2 pb-1 sm:grid-cols-[1fr_1fr_7.5rem]" /></div>
+              <div className="@container"><FormularioViatura className="pt-2 pb-1 @sm:grid-cols-2 @xl:grid-cols-[1fr_1fr_8.5rem]" /></div>
             </div>
           </div>
 
@@ -112,7 +114,7 @@ export function FichaPeca({ id, inicial }: { id: string; inicial?: Produto }) {
       {outras.length > 0 && (
         <section aria-labelledby="outras" className="mt-16 md:mt-24">
           <h2 id="outras" className="titulo mb-5 text-[1.875rem] md:text-[2.5rem]">Também em {categoria?.nome.toLowerCase()}</h2>
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 md:grid-cols-4">
+          <ul className="duas-colunas gap-x-3 gap-y-7 sm:gap-x-5 md:grid-cols-4">
             {outras.map((p) => <li key={p.id}><CartaoPeca produto={p} nivel="h3" /></li>)}
           </ul>
         </section>

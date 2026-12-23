@@ -1,7 +1,7 @@
 /* O palco do motor. Uma só estrutura: no telemóvel a legenda pousa sobre o palco, no computador fica ao lado. */
 .palco {
-  --palco: calc(100svh - var(--topo) - var(--barra));
-  --percurso: 125svh;
+  --palco: calc(100 * var(--svh) - var(--topo) - var(--barra));
+  --percurso: calc(125 * var(--svh));
   overflow-x: clip;
   position: relative;
   display: grid;
@@ -15,9 +15,10 @@
   position: sticky; top: var(--topo); height: var(--palco); container-type: size;
 }
 
-/* 640 por 800 unidades; um cqw do motor vale 6,4 unidades. */
+/* 640 por 800 unidades. --u é o tamanho de uma unidade. No telemóvel sai do ecrã, com medidas que os aparelhos antigos também conhecem; no computador sai da coluna. */
 .palco__motor {
-  --u: min(100cqw / 610, max((100cqh - 15.5rem) / 600, 18.5rem / 600));
+  --u: min(100vw / 610, max((var(--palco) - 15.5rem) / 600, 18.5rem / 600));
+  --unidade: var(--u);
   position: absolute; left: 50%; top: calc(var(--u) * -86);
   width: calc(var(--u) * 640); height: calc(var(--u) * 800); margin-left: calc(var(--u) * -320);
   container-type: inline-size;
@@ -36,7 +37,7 @@
 .palco:not([data-pronto="true"]) .palco__camadas > * { visibility: hidden; }
 .palco__sombra { z-index: 1; opacity: calc(min(1, var(--k) * 16) * (1 - var(--k) * 1.6)); }
 .palco__camada {
-  transform: translate3d(calc(var(--k) * var(--dx) * 100cqw / 640), calc(var(--k) * var(--dy) * 100cqw / 640), 0);
+  transform: translate3d(calc(var(--k) * var(--dx) * var(--unidade)), calc(var(--k) * var(--dy) * var(--unidade)), 0);
   transition: scale 0.6s var(--ease-mola), opacity 0.35s;
 }
 .palco[data-pronto="true"] .palco__camada { will-change: transform; }
@@ -45,9 +46,9 @@
 
 /* ---------- a engrenagem ---------- */
 .palco__anel {
-  left: 0; top: 0; width: calc(100cqw / 640 * 732); height: calc(100cqw / 640 * 606);
-  margin-left: calc(100cqw / 640 * -366); margin-top: calc(100cqw / 640 * -303);
-  transform: translate3d(calc(var(--x) * 100cqw / 640), calc(var(--y) * 100cqw / 640), 0) scale(var(--r));
+  left: 0; top: 0; width: calc(var(--unidade) * 732); height: calc(var(--unidade) * 606);
+  margin-left: calc(var(--unidade) * -366); margin-top: calc(var(--unidade) * -303);
+  transform: translate3d(calc(var(--x) * var(--unidade)), calc(var(--y) * var(--unidade)), 0) scale(var(--r));
   transition: transform 0.75s var(--ease-mola);
   color: var(--color-vermelho);
   pointer-events: none;
@@ -64,8 +65,8 @@
 }
 
 /* ---------- chamadas numeradas, como num catálogo de peças ---------- */
-.palco__chamadas { inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 60; opacity: 0; pointer-events: none; transition: opacity 0.3s; }
-.palco[data-aberto="true"] .palco__chamadas { opacity: 1; }
+.palco__chamadas { inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 60; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
+.palco[data-aberto="true"] .palco__chamadas { opacity: 1; visibility: visible; }
 .chamada__area { fill: transparent; }
 .palco[data-aberto="true"] .chamada { pointer-events: all; cursor: pointer; }
 .chamada__linha { stroke: var(--color-tinta); stroke-width: calc(1.25px * var(--px)); pointer-events: none; }
@@ -76,6 +77,11 @@
 .chamada[data-escolhida="true"] .chamada__numero { fill: #fff; }
 .chamada[data-escolhida="true"] .chamada__linha { stroke: var(--color-vermelho); }
 .chamada[data-escolhida="true"] .chamada__ponto { fill: var(--color-vermelho); }
+
+/* Telemóvel deitado: os catorze números não cabem. Fica só o da peça escolhida, o mesmo que está na ficha. */
+@container (max-height: 22rem) {
+  .chamada:not([data-escolhida="true"]) :is(.chamada__linha, .chamada__ponto, .chamada__bola, .chamada__numero) { display: none; }
+}
 
 /* ---------- legenda ---------- */
 .palco__legenda {
@@ -104,11 +110,11 @@
 
 /* ---------- computador: texto à esquerda, motor à direita ---------- */
 @media (min-width: 64rem) {
-  .palco { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto calc(var(--palco) + 60svh); column-gap: 2rem; }
+  .palco { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); grid-template-rows: auto calc(var(--palco) + 60 * var(--svh)); column-gap: 2rem; }
   .palco__intro { min-height: calc(var(--palco) - 2.25rem); justify-content: center; padding-block: 0 2rem; }
   .palco__pista { grid-area: 1 / 2 / span 2; height: auto; margin-inline: 0 calc(var(--margem) * -0.6); }
   .palco__fixo { --livre-topo: 44; --livre-base: 20; }
-  .palco__motor { --u: min(100cqw / 700, (100cqh - 3rem) / 640); top: calc(50cqh - var(--u) * 400); }
+  .palco__motor { --u: min(100cqw / 700, (100cqh - 3rem) / 640); --unidade: calc(100cqw / 640); top: calc(50cqh - var(--u) * 400); }
   .palco__legenda { grid-area: 2 / 1; align-self: start; top: var(--topo); bottom: auto; justify-content: center; gap: 1.5rem; margin: 0; padding: 0; opacity: 1; pointer-events: auto; }
   .palco__legenda :is(a, button) { pointer-events: auto; }
   .palco__texto { padding: 0; }
@@ -130,10 +136,11 @@
 
 /* ---------- o lema ---------- */
 .palco__intro { container-type: inline-size; }
-.lema { font-family: var(--font-titulo); font-weight: 850; line-height: 0.9; max-width: 34rem; container-type: inline-size; }
+.lema { --largura: min(100vw - 2 * var(--margem), 34rem); font-family: var(--font-titulo); font-weight: 850; line-height: 0.9; max-width: 34rem; container-type: inline-size; }
 .lema > span { display: block; white-space: nowrap; }
-.lema__estreita { font-stretch: 60%; font-size: calc(100cqw / 6.02); }
-.lema__larga { font-stretch: 125%; font-size: calc(100cqw / 5.48); letter-spacing: 0; margin-top: 0.02em; }
+.lema__estreita { font-stretch: 60%; font-size: calc(var(--largura) / 6.02); }
+.lema__larga { font-stretch: 125%; font-size: calc(var(--largura) / 5.48); letter-spacing: 0; margin-top: 0.02em; }
+@media (min-width: 64rem) { .lema { --largura: 100cqw; } }
 
 /* ---------- o cartaz: cúpula branca sobre a base vermelha, como no perfil da loja ---------- */
 .cartaz { position: relative; background: var(--color-vermelho); padding-block: 3.5rem 4rem; overflow: clip; color: var(--color-tinta); }
@@ -146,6 +153,12 @@
   .cartaz { padding-block: 6rem 7rem; }
   .cartaz::before { width: max(118vw, 70rem); height: 52rem; border-radius: 0 0 50% 50% / 0 0 34% 34%; }
 }
+
+/* Filas centradas: se a loja juntar uma peça, a última fila continua composta. */
+.cartaz__pecas { --colunas: 2; --folga: 0.625rem; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--folga); }
+.cartaz__pecas > li { width: calc((100% - (var(--colunas) - 1) * var(--folga)) / var(--colunas) - 0.02px); }
+@media (min-width: 24rem) { .cartaz__pecas { --colunas: 3; } }
+@media (min-width: 48rem) { .cartaz__pecas { --colunas: 4; --folga: 1.5rem; } }
 
 .categoria__vista { opacity: 0; scale: 0.86; transition: opacity 0.18s, scale 0.6s var(--ease-mola); }
 .categoria__vista[data-actual="true"] { opacity: 1; scale: 1; }

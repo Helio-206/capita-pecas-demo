@@ -8,12 +8,12 @@ Quem compra escolhe a peça, diz qual é a viatura e o pedido abre no WhatsApp j
 
 | Página | Para quê |
 | --- | --- |
-| Início | Pesquisa imediata, motor que se abre em 14 peças numeradas, peças do cartaz da loja, morada e horário |
-| Catálogo | Pesquisa que aceita erros de acentos e plurais, filtros por categoria e tipo de peça, ordenação, endereço partilhável |
+| Início | Pesquisa imediata, motor que se abre em 14 peças numeradas, peças do cartaz da loja, morada e horário, com os feriados nacionais |
+| Catálogo | Pesquisa que aceita erros, acentos e plurais, filtros por categoria e tipo de peça, ordenação, endereço partilhável |
 | Página da peça | Imagens, referência, preço ou "Preço sob consulta", sinais de avaria, o que confirmar antes de comprar |
 | Consultar por viatura | Marca, modelo, ano e referência numa só pergunta para o vendedor. Nunca afirma que uma peça serve |
 | Encomenda | Quantidades, viatura, entrega ou levantamento, mensagem à vista antes de abrir o WhatsApp. Fica guardada no telemóvel |
-| Administração | Artigos, preços, fotografias, contactos e horário. Grava só nesse navegador e exporta os ficheiros de dados |
+| Administração | Pedidos arrumados por estado a partir da mensagem do WhatsApp. Artigos, preços, fotografias, contactos e horário. Grava só nesse navegador e exporta os ficheiros de dados |
 
 O que é real e o que é exemplo está em [docs/dados-e-fontes.md](docs/dados-e-fontes.md) e na própria demonstração, em "O que é real aqui".
 
@@ -58,8 +58,8 @@ Enquanto for demonstração, o site pede aos motores de busca que não o mostrem
 
 ```text
 dados/              catálogo, loja e viaturas (JSON)
-src/dominio/        regras: pesquisa, encomenda, mensagem, horário, compatibilidade, validação com Zod
-src/estado/         encomenda, viatura e rascunho guardados no navegador
+src/dominio/        regras: pesquisa, encomenda, mensagem, pedidos, horário, compatibilidade, validação com Zod
+src/estado/         encomenda, viatura, pedidos e rascunho guardados no navegador
 src/componentes/    interface, uma pasta por área
 src/app/            páginas
 ferramentas/        imagens, ícones e servidor local

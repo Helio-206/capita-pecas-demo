@@ -1,6 +1,7 @@
 "use client";
 
 import { ligacaoTelefone } from "@/dominio/mensagem";
+import { porExtenso } from "@/dominio/origem";
 import { useLoja } from "@/estado/loja";
 import { Icone } from "../Icone";
 import { ListaTelefones, Morada, TabelaHorario } from "../loja/Contactos";
@@ -12,8 +13,8 @@ export function AALoja() {
   return (
     <section id="loja" className="em-escuro bg-tinta py-16 text-branco md:py-28" aria-labelledby="loja-titulo">
       <div className="margens">
-        <h2 id="loja-titulo" className="titulo max-w-[16ch] text-[2.75rem] md:text-[6rem]">{loja.morada.referencia || "Venha à loja"}</h2>
-        <div className="mt-8 grid gap-x-12 gap-y-9 md:mt-14 md:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_1fr]">
+        <h2 id="loja-titulo" className="titulo max-w-[16ch] text-[2.75rem] wrap-anywhere md:text-[6rem]">{loja.morada.referencia || "Venha à loja"}</h2>
+        <div className="mt-8 grid grid-cols-1 gap-x-12 gap-y-9 md:mt-14 md:grid-cols-2 lg:grid-cols-[1.1fr_1.2fr_1fr]">
           <div>
             <Morada className="text-[1.25rem] leading-snug font-semibold" />
             <div className="mt-5 flex flex-wrap gap-2.5">
@@ -27,7 +28,7 @@ export function AALoja() {
           </div>
           <div>
             <ListaTelefones className="-mt-2 text-[1.625rem] font-bold" />
-            <p className="mt-2 max-w-[34ch] text-[0.9375rem] text-branco/80">Contactos, morada e horário recolhidos das páginas públicas da loja em Dezembro de 2026. Falta confirmar com a Capita.</p>
+            {loja.consultadoEm && <p className="mt-2 max-w-[34ch] text-[0.9375rem] text-branco/80">Contactos, morada e horário lidos nas páginas públicas da loja a {porExtenso(loja.consultadoEm)}. Falta confirmar com a Capita.</p>}
           </div>
         </div>
       </div>

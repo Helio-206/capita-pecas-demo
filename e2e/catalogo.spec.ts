@@ -76,6 +76,27 @@ test("sem resultados, a procura transforma-se num pedido ao vendedor", async ({ 
   await expect(page.getByRole("list").getByText("limpa-neves")).toBeVisible();
 });
 
+test("um pormenor a mais não esconde a peça, e as palavras do cliente seguem com o pedido", async ({ page }) => {
+  await page.goto("catalogo/?q=amortecedor+dianteiro+hilux");
+  await expect(contagem(page)).toHaveText("1 artigo perto de “amortecedor dianteiro”");
+  await expect(cartao(page, "Amortecedor")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Procura “amortecedor dianteiro”?" })).toBeVisible();
+  await page.getByRole("button", { name: "Juntar à encomenda", exact: true }).click();
+  await expect(page.getByText("“amortecedor dianteiro” já está na encomenda")).toBeVisible();
+  await page.goto("encomenda/");
+  await expect(page.getByRole("region", { name: "Artigos" }).getByText("amortecedor dianteiro")).toBeVisible();
+});
+
+test("depois de juntar uma peça por palavras, a procura seguinte começa de novo", async ({ page }) => {
+  await page.goto("catalogo/?q=limpa-neves");
+  await page.getByRole("button", { name: "Juntar à encomenda", exact: true }).click();
+  await expect(page.getByText("“limpa-neves” já está na encomenda")).toBeVisible();
+  await page.getByRole("searchbox", { name: campo }).fill("retrovisor");
+  await expect(page.getByRole("heading", { name: "Não há “retrovisor” no catálogo" })).toBeVisible();
+  await expect(page.getByLabel("Que peça é?")).toHaveValue("retrovisor");
+  await expect(page.getByText("já está na encomenda")).toBeHidden();
+});
+
 test("a página da peça tem tudo o que ajuda a decidir, sem prometer compatibilidade", async ({ page }) => {
   await page.goto("catalogo/travoes/");
   await cartao(page, "Pastilhas de travão").getByRole("link", { name: "Pastilhas de travão" }).click();
@@ -94,4 +115,14 @@ test("a galeria mostra a outra vista da peça", async ({ page }) => {
   await segunda.click();
   await expect(segunda).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("img", { name: "Alternador, outra vista" })).toBeInViewport({ ratio: 0.4 });
+});
+
+test("quem não vê a peça nos resultados pede-a por palavras, sem sair dali", async ({ page }) => {
+  await page.goto("catalogo/?q=ventoinha");
+  await expect(contagem(page)).toHaveText("1 artigo");
+  await expect(page.getByRole("heading", { name: "Não é o que procura?" })).toBeVisible();
+  await page.getByRole("button", { name: "Juntar “ventoinha”" }).click();
+  await expect(page.getByText("“ventoinha” já está na encomenda")).toBeVisible();
+  await page.getByRole("link", { name: "Ver encomenda" }).click();
+  await expect(page.getByRole("heading", { level: 2, name: "ventoinha" })).toBeVisible();
 });

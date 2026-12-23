@@ -2,9 +2,9 @@ import type { ReactNode } from "react";
 import { Icone } from "./Icone";
 
 /** Uma parte de um formulário comprido. A marca vermelha aparece quando já não falta nada nela. */
-export function Passo({ titulo, nota, feito, children }: { titulo: string; nota?: string; feito: boolean; children: ReactNode }) {
+export function Passo({ id, titulo, nota, feito, children }: { id?: string; titulo: string; nota?: string; feito: boolean; children: ReactNode }) {
   return (
-    <section>
+    <section id={id}>
       <div className="mb-4">
         <h2 className="titulo flex items-center gap-2.5 text-[1.75rem]">
           {titulo}

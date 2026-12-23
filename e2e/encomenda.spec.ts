@@ -67,6 +67,9 @@ test("o WhatsApp abre no número da Capita com o pedido completo, e nada é envi
   await page.getByLabel(/^Notas para o vendedor/).fill("Preciso até sábado & de manhã.");
   await expect(page.getByText("Pedido completo").filter({ visible: true })).toBeVisible();
 
+  // A página e a mensagem fazem a mesma conta, com as mesmas palavras.
+  await expect(page.getByRole("region", { name: "Artigos" })).toContainText("Soma dos preços do siteFaltam orçamentar 3 artigos70.000,00 Kz");
+
   const codigo = /CP-\d{6}-[0-9A-Z]{4}/.exec(await page.getByText(/artigos, pedido CP-/).innerText())![0];
   const botao = page.getByRole("link", { name: "Abrir no WhatsApp" });
   const { numero, servidor, texto } = lerWhatsApp(await botao.getAttribute("href"));
@@ -89,7 +92,7 @@ Pedido ${codigo}
 3. Espelho do lado esquerdo
    Quantidade: 1
    Referência gravada na peça: 87940-0K010
-Soma dos preços vistos no site: 70.000,00 Kz, mais 2 artigos por orçamentar
+Soma dos preços do site: 70.000,00 Kz, mais 3 artigos por orçamentar
 
 *Viatura*
 Suzuki Celerio 2016, gasolina
@@ -133,6 +136,63 @@ test("a engrenagem diz o que falta e fecha quando o pedido fica completo", async
   await expect(falta).toContainText("Pedido completo");
 });
 
+test("a barra do fundo leva ao envio e sai da frente quando lá se chega", async ({ page, viewport }) => {
+  test.skip(viewport!.width >= 1024, "no computador o envio está sempre à vista, ao lado");
+  await juntar(page, "radiador");
+  await page.goto("encomenda/");
+  const rever = page.getByRole("link", { name: "Completar", exact: true });
+  const enviar = page.getByRole("link", { name: "Abrir no WhatsApp" });
+  await expect(rever).toBeInViewport();
+  await enviar.scrollIntoViewIfNeeded();
+  await expect(enviar).toBeInViewport({ ratio: 1 });
+  await expect(rever).toBeHidden();
+  // No rodapé também não: já se passou pelo envio.
+  await page.getByRole("contentinfo").getByRole("link", { name: "Administração" }).scrollIntoViewIfNeeded();
+  await expect(rever).toBeHidden();
+  // De volta aos artigos, a barra volta.
+  await page.getByRole("heading", { level: 1 }).scrollIntoViewIfNeeded();
+  await expect(rever).toBeInViewport();
+});
+
+test("“Completar” leva ao primeiro dado que falta e, com tudo preenchido, passa a abrir o WhatsApp", async ({ page, viewport }) => {
+  test.skip(viewport!.width >= 1024, "a barra só existe no telemóvel e no tablet");
+  await juntar(page, "radiador");
+  await page.goto("encomenda/");
+  const completar = page.getByRole("link", { name: "Completar", exact: true });
+  await completar.click();
+  await expect(page.getByRole("heading", { name: "A viatura" })).toBeInViewport();
+  await page.getByLabel("Marca", { exact: true }).selectOption("Toyota");
+  await page.getByLabel("Modelo", { exact: true }).selectOption("Hilux");
+  await page.getByLabel("Ano").fill("2015");
+  await completar.click();
+  await expect(page.getByRole("heading", { name: "Como quer receber" })).toBeInViewport();
+  await page.getByText("Levanto na loja", { exact: true }).click();
+  await page.getByLabel("Nome", { exact: true }).fill("Ana Paulo");
+  await page.getByRole("heading", { level: 1 }).scrollIntoViewIfNeeded();
+  await expect(page.getByRole("link", { name: "WhatsApp", exact: true })).toHaveAttribute("href", /^https:\/\/wa\.me\/244939129152/);
+});
+
+test("um ano impossível não fecha a viatura", async ({ page }) => {
+  await juntar(page, "radiador");
+  await page.goto("encomenda/");
+  await page.getByLabel("Marca", { exact: true }).selectOption("Toyota");
+  await page.getByLabel("Modelo", { exact: true }).selectOption("Hilux");
+  await page.getByLabel("Ano").fill("2099");
+  await expect(page.locator('[aria-live="polite"]').filter({ hasText: /^Faltam a viatura, a entrega e o nome$/, visible: true })).toBeVisible();
+  await page.goto("./");
+  await expect(page.getByRole("region", { name: "Qual é a sua viatura?" }).getByRole("link", { name: "Consultar uma peça" })).toBeHidden();
+});
+
+test("o aviso com “Repor” não tapa a barra do pedido", async ({ page, viewport }) => {
+  test.skip(viewport!.width >= 1024, "a barra só existe no telemóvel e no tablet");
+  await juntar(page, "radiador", "bateria");
+  await page.goto("encomenda/");
+  await page.getByRole("button", { name: "Retirar Radiador" }).click();
+  await page.locator(".aviso").evaluate((e) => Promise.all(e.getAnimations().map((a) => a.finished)));
+  const [aviso, barra] = await Promise.all([page.locator(".aviso").boundingBox(), page.getByRole("link", { name: "Completar", exact: true }).boundingBox()]);
+  expect(aviso!.y + aviso!.height).toBeLessThanOrEqual(barra!.y);
+});
+
 test("copiar o pedido põe a mensagem na área de transferência", async ({ page, context, baseURL }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: new URL(baseURL!).origin });
   await juntar(page, "jante");
@@ -140,6 +200,22 @@ test("copiar o pedido põe a mensagem na área de transferência", async ({ page
   await page.getByRole("button", { name: "Copiar pedido" }).click();
   await expect(page.getByText("Pedido copiado")).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("1. Jante de liga leve");
+});
+
+test("num endereço sem HTTPS, copiar o pedido funciona na mesma e não perde o foco", async ({ page }) => {
+  // Fora de HTTPS o navegador esconde navigator.clipboard.
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: undefined });
+    addEventListener("copy", () => { const campo = document.activeElement as HTMLTextAreaElement; document.documentElement.dataset.copiado = campo.value?.slice(campo.selectionStart, campo.selectionEnd); }, true);
+  });
+  await juntar(page, "jante");
+  await page.goto("encomenda/");
+  const copiar = page.getByRole("button", { name: "Copiar pedido" });
+  await copiar.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText("Pedido copiado")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.dataset.copiado)).toContain("1. Jante de liga leve");
+  await expect(page.getByRole("button", { name: "Copiado" })).toBeFocused();
 });
 
 test("os erros dos formulários dizem como corrigir", async ({ page }) => {

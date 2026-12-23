@@ -5,7 +5,7 @@ type Memoria = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 export type Armazem<T> = {
   obter: () => T;
   obterServidor: () => T;
-  /** Devolve false quando o telemóvel não deixou gravar (sem espaço ou modo privado). */
+  /** Devolve false quando não ficou gravado: o telemóvel não deixou (sem espaço, modo privado) ou o valor não respeita o esquema. */
   definir: (novo: T | ((anterior: T) => T)) => boolean;
   subscrever: (ouvinte: () => void) => () => void;
   sincronizar: () => void;
@@ -31,7 +31,10 @@ export function criarArmazem<T>({ chave, esquema, inicial, memoria }: { chave: s
     obter,
     obterServidor: () => inicial,
     definir(novo) {
-      valor = typeof novo === "function" ? (novo as (anterior: T) => T)(obter()) : novo;
+      const seguinte = typeof novo === "function" ? (novo as (anterior: T) => T)(obter()) : novo;
+      // Gravar um valor inválido era perder tudo na próxima leitura.
+      if (!esquema.safeParse(seguinte).success) return false;
+      valor = seguinte;
       let gravou = true;
       try {
         memoria().setItem(chave, JSON.stringify(valor));

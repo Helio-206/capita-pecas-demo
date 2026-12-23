@@ -1,404 +1,688 @@
 {
  "alternador": {
-  "largura": 520,
-  "altura": 520,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "alternador-2": {
-  "largura": 520,
-  "altura": 520,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "amortecedor": {
-  "largura": 480,
-  "altura": 480,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "amortecedor-2": {
-  "largura": 480,
-  "altura": 480,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "bateria": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "bateria-2": {
-  "largura": 600,
-  "altura": 600,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "bloco_motor": {
-  "largura": 510,
-  "altura": 510,
+  "largura": 1022,
+  "altura": 1022,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "bobine_ignicao": {
-  "largura": 314,
-  "altura": 314,
+  "largura": 626,
+  "altura": 626,
   "larguras": [
-   240
+   240,
+   480
   ]
  },
  "bomba_agua": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "bomba_agua-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "bomba_combustivel": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "bomba_combustivel-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "braco_suspensao": {
-  "largura": 600,
-  "altura": 600,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "braco_suspensao-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "cabeca_motor": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "cabeca_motor-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "cambota": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "cambota-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "carter": {
-  "largura": 476,
-  "altura": 476,
+  "largura": 953,
+  "altura": 953,
   "larguras": [
-   240
+   240,
+   480
+  ]
+ },
+ "casquilhos": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "casquilhos-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "colector_admissao": {
-  "largura": 415,
-  "altura": 415,
+  "largura": 827,
+  "altura": 827,
   "larguras": [
-   240
+   240,
+   480
   ]
  },
  "disco": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "disco-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "escovas": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "escovas-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "filtro_ar": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "filtro_ar-2": {
-  "largura": 480,
-  "altura": 480,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "filtro_combustivel": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "filtro_combustivel-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "filtro_oleo": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "filtro_oleo-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "jante": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "jante-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "junta_cabeca": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "junta_cabeca-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "kit_distribuicao": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "kit_distribuicao-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "kit_embraiagem": {
-  "largura": 600,
-  "altura": 600,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "kit_embraiagem-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "lampada": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "lampada-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "motor_arranque": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "motor_arranque-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "motor_diesel": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "motor_diesel-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "motor_gasolina": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "motor_gasolina-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "pastilhas": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "pastilhas-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "pinca": {
-  "largura": 600,
-  "altura": 600,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "pinca-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "pistao_biela": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "pistao_biela-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "polia": {
-  "largura": 183,
-  "altura": 183,
+  "largura": 364,
+  "altura": 364,
   "larguras": [
    240
   ]
  },
  "radiador": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "radiador-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "rolamento_roda": {
-  "largura": 480,
-  "altura": 480,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "rolamento_roda-2": {
-  "largura": 600,
-  "altura": 600,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "segmentos": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "segmentos-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "semi_eixo": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "semi_eixo-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "sensor_temperatura": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "sensor_temperatura-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "tampa_valvulas": {
-  "largura": 452,
-  "altura": 452,
+  "largura": 904,
+  "altura": 904,
   "larguras": [
-   240
+   240,
+   480
   ]
  },
  "terminal_direccao": {
-  "largura": 600,
-  "altura": 600,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "terminal_direccao-2": {
-  "largura": 600,
-  "altura": 600,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "tubo_agua": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "tubo_agua-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "valvula_solenoide": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
   ]
  },
  "valvula_solenoide-2": {
-  "largura": 560,
-  "altura": 560,
+  "largura": 960,
+  "altura": 960,
   "larguras": [
    240,
-   480
+   480,
+   960
+  ]
+ },
+ "valvulas": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "valvulas-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
   ]
  },
  "vela": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "vela-2": {
+  "largura": 960,
+  "altura": 960,
+  "larguras": [
+   240,
+   480,
+   960
+  ]
+ },
+ "volante_motor": {
   "largura": 560,
   "altura": 560,
   "larguras": [
    240,
    480
-  ]
- },
- "vela-2": {
-  "largura": 480,
-  "altura": 480,
-  "larguras": [
-   240,
-   480
-  ]
- },
- "volante_motor": {
-  "largura": 281,
-  "altura": 281,
-  "larguras": [
-   240
   ]
  }
 }

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import catalogo from "#dados/catalogo.json";
-import loja from "#dados/loja.json";
-import { porExtenso } from "@/componentes/peca/NotaDeOrigem";
+import dadosDaLoja from "#dados/loja.json";
+import type { Loja } from "@/dominio/esquemas";
 import { resumoHorario } from "@/dominio/horario";
+import { porExtenso } from "@/dominio/origem";
 import { formatarKwanzas } from "@/dominio/preco";
 
 export const metadata: Metadata = {
@@ -12,9 +13,10 @@ export const metadata: Metadata = {
   description: "O que foi publicado pela Capita Peças Comercial e o que é só exemplo nesta demonstração.",
 };
 
+const loja = dadosDaLoja as Loja;
 const FACEBOOK = loja.redes[0]!.url;
 const DIRECTORIO = "https://www.findglocal.com/AO/Luanda/139571033127340/Capita-Pe%C3%A7as-Comercial";
-const publicado = catalogo.produtos.find((p) => p.origem === "publicado")!;
+const publicado = catalogo.produtos.find((p) => p.origem === "publicado" && p.preco !== null && p.precoPublicadoEm);
 const exemplos = catalogo.produtos.filter((p) => p.origem !== "publicado").length;
 const data = (iso: string | null | undefined) => (iso ? porExtenso(iso) : "");
 
@@ -22,15 +24,16 @@ const REAL: { titulo: string; texto: string; fonte: string; url: string }[] = [
   { titulo: "Nome e actividade", texto: `${loja.nome}. ${loja.actividade}.`, fonte: "Facebook da loja", url: FACEBOOK },
   { titulo: "Telefones", texto: loja.telefones.map((t) => t.numero).join(" e "), fonte: `Facebook, ${data("2026-11-19")}`, url: FACEBOOK },
   { titulo: "Morada", texto: loja.morada.linhas.join(", "), fonte: "Dados da página, no directório FindGlocal", url: DIRECTORIO },
-  { titulo: "Horário", texto: resumoHorario(loja.horario).map((h) => `${h.dias}: ${h.horas.toLowerCase()}`).join(". "), fonte: "Dados da página, no directório FindGlocal", url: DIRECTORIO },
-  { titulo: "Um preço", texto: `${publicado.nome}, ${formatarKwanzas(publicado.preco ?? 0)}`, fonte: `Facebook, ${data(publicado.precoPublicadoEm)}`, url: FACEBOOK },
+  { titulo: "Horário", texto: resumoHorario(loja.horario, loja.encerra).map((h) => `${h.dias}: ${h.horas.toLowerCase()}`).join(". "), fonte: "Dados da página, no directório FindGlocal", url: DIRECTORIO },
+  ...(publicado ? [{ titulo: "Um preço", texto: `${publicado.nome}, ${formatarKwanzas(publicado.preco ?? 0)}`, fonte: `Facebook, ${data(publicado.precoPublicadoEm)}`, url: FACEBOOK }] : []),
   { titulo: "Entrega ao domicílio", texto: "Anunciada no cartaz de perfil da loja.", fonte: "Facebook da loja", url: FACEBOOK },
   { titulo: "Pagar metade e receber em casa", texto: "Anunciado como “brevemente disponível”.", fonte: `Facebook, ${data("2026-11-05")}`, url: FACEBOOK },
 ];
 
 const EXEMPLO: { titulo: string; texto: string }[] = [
-  { titulo: `Os outros ${exemplos} artigos do catálogo`, texto: "Mostram o tipo de peças que a loja anuncia, ou que é normal haver numa loja destas. Não significam que haja stock." },
-  { titulo: "Todas as referências", texto: "Começam por DEMO para ninguém as confundir com referências de fabricante." },
+  ...(exemplos > 0 ? [{ titulo: `${exemplos} artigos do catálogo`, texto: "Os que têm a etiqueta “Exemplo”. Mostram o tipo de peças que a loja anuncia, ou que é normal haver numa loja destas. Não significam que haja stock." }] : []),
+  { titulo: "As referências começadas por DEMO", texto: "São inventadas. Assim ninguém as confunde com referências de fabricante." },
+  { titulo: "Os pedidos do lado da loja", texto: "Os que dizem “Exemplo” são inventados, só para mostrar como a lista funciona. Não são clientes." },
   { titulo: "Marcas e modelos do assistente", texto: "São uma lista geral de carros que circulam em Angola. O site nunca diz que uma peça serve: quem confirma é o vendedor." },
   { titulo: "O ponto no mapa", texto: "É aproximado. A loja pode dar o ponto certo." },
   { titulo: "O logótipo", texto: "Foi redesenhado a partir da imagem pública de perfil. Pertence à Capita e será trocado pelo original se a loja quiser." },
@@ -58,7 +61,7 @@ export default function SobreADemonstracao() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-[0.9375rem] text-tinta-2">Consultado a {data(loja.consultadoEm)}. Falta a Capita confirmar se tudo continua certo.</p>
+          {loja.consultadoEm && <p className="mt-4 text-[0.9375rem] text-tinta-2">Consultado a {data(loja.consultadoEm)}. Falta a Capita confirmar se tudo continua certo.</p>}
         </section>
 
         <section aria-labelledby="exemplo" className="rounded-painel bg-bancada p-6 md:p-9">
@@ -76,7 +79,7 @@ export default function SobreADemonstracao() {
 
       <div className="mt-20 grid gap-x-16 gap-y-10 border-t border-linha pt-10 md:mt-28 md:grid-cols-3">
         <Bloco titulo="A encomenda">Abre o WhatsApp com a mensagem escrita e a primeira linha avisa que é uma demonstração. Só segue se tocar em enviar. Não há pagamentos.</Bloco>
-        <Bloco titulo="Os seus dados">A encomenda e a viatura ficam no seu navegador. O site não tem contas, cookies nem estatísticas e não envia nada a ninguém.</Bloco>
+        <Bloco titulo="Os seus dados">A encomenda, a viatura e a lista de pedidos ficam no seu navegador. O site não tem contas, cookies nem estatísticas e não envia nada a ninguém.</Bloco>
         <Bloco titulo="Imagens e letras">As peças foram modeladas em 3D para esta demonstração. Não há fotografias de outras lojas ou marcas. As letras são Anybody e Saira, com licença aberta OFL.</Bloco>
       </div>
 

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { AntesDeCarregar } from "@/componentes/AntesDeCarregar";
-import { APONTAR } from "@/componentes/apontar";
+import { ANTES_DE_TUDO } from "@/componentes/apontar";
 import { Avisos } from "@/componentes/Avisos";
 import { BarraInferior } from "@/componentes/BarraInferior";
 import { FaixaDemonstracao } from "@/componentes/FaixaDemonstracao";
@@ -51,7 +51,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-AO" className={`${titulos.variable} ${texto.variable}`} data-scroll-behavior="smooth">
       <body>
-        <script dangerouslySetInnerHTML={{ __html: APONTAR }} />
+        <script dangerouslySetInnerHTML={{ __html: ANTES_DE_TUDO }} />
         <FormasDaMarca />
         <a href="#conteudo" className="botao botao-tinta fixed top-2 left-2 z-60 -translate-y-24 focus:translate-y-0">Saltar para o conteúdo</a>
         <FaixaDemonstracao />

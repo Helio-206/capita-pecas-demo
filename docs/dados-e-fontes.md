@@ -18,17 +18,26 @@ Consulta feita a 23 de Dezembro de 2026. Cada artigo do catálogo diz de onde ve
 | Pagar 50% e receber em casa | Anunciado como "brevemente disponível" | Facebook, 5 de Novembro de 2026 |
 | TikTok | [@capitapecas152](https://www.tiktok.com/@capitapecas152) | Ligação na página do Facebook |
 
+## De outras fontes públicas
+
+| Dado | Fonte |
+| --- | --- |
+| Feriados nacionais de Angola | [Lei n.º 11/18](https://lex.ao/docs/assembleia-nacional/2018/lei-n-o-11-18-de-28-de-setembro/), conferida com o [calendário de feriados de código aberto](https://github.com/vacanza/holidays/blob/dev/holidays/countries/angola.py) |
+
+Nos feriados o site não diz que a loja está aberta nem fechada: diz para ligar antes de ir. Os dias de ponte não estão incluídos.
+
 ## Só exemplo
 
 - Os restantes artigos do catálogo. Mostram tipos de peças que a loja anuncia ou que é normal haver numa loja destas. Não querem dizer que haja stock.
 - As referências começadas por `DEMO`.
 - As marcas e os modelos do assistente (`dados/viaturas.json`). São uma lista geral.
 - O ponto no mapa, que é aproximado.
+- Os três pedidos com o nome "Exemplo", na administração.
 - As imagens das peças, feitas em 3D. Não são fotografias do stock da loja.
 
 ## Falta confirmar com a Capita
 
-1. Horário actual e se abre ao domingo.
+1. Horário actual, se abre ao domingo e o que faz nos feriados.
 2. Ponto exacto no mapa.
 3. Qual dos números recebe encomendas e se o 954 409 979 também tem WhatsApp.
 4. Artigos que existem mesmo, com referência, marca, preço e viaturas em que servem.

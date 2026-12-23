@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { adicionarLivre, adicionarProduto, alterarQuantidade, codigoPedido, completude, encomendaVazia, remover, repor, somaConhecida, textoSoma, totalArtigos } from "./encomenda";
+import { adicionarLivre, adicionarProduto, alterarQuantidade, codigoPedido, completude, encomendaVazia, esquemaEncomenda, LINHAS_MAXIMAS, remover, repor, semLugar, somaConhecida, textoSoma, totalArtigos } from "./encomenda";
 import { viaturaVazia } from "./viatura";
 
 const comDuas = adicionarProduto(adicionarProduto(encomendaVazia, "vela"), "disco", 2);
@@ -24,6 +24,17 @@ describe("adicionar artigos", () => {
   test("não altera a encomenda anterior", () => {
     adicionarProduto(encomendaVazia, "vela");
     expect(encomendaVazia.linhas).toEqual([]);
+  });
+});
+
+describe("limite de linhas", () => {
+  test("com a encomenda cheia só cabe mais do que já lá está", () => {
+    let e = encomendaVazia;
+    for (let i = 0; i < LINHAS_MAXIMAS; i++) { expect(semLugar(e, `p${i}`)).toBe(false); e = adicionarProduto(e, `p${i}`); }
+    expect(esquemaEncomenda.safeParse(e).success).toBe(true);
+    expect(semLugar(e, "outra")).toBe(true);
+    expect(semLugar(e)).toBe(true);
+    expect(semLugar(e, "p3")).toBe(false);
   });
 });
 
@@ -82,6 +93,9 @@ describe("somaConhecida", () => {
   test("soma só o que tem preço, vezes a quantidade, e conta o que falta orçamentar", () => {
     const e = adicionarLivre(adicionarProduto(comDuas, "tubo"), { descricao: "Espelho", referencia: "" });
     expect(somaConhecida(e, produtos)).toEqual({ valor: 160000, semPreco: 2 });
+  });
+  test("conta unidades por orçamentar, como o total de artigos", () => {
+    expect(somaConhecida(adicionarProduto(adicionarProduto(encomendaVazia, "vela", 4), "tubo"), produtos)).toEqual({ valor: 70000, semPreco: 4 });
   });
   test("sem nenhum preço não há soma para mostrar", () => {
     expect(somaConhecida(adicionarProduto(encomendaVazia, "vela"), produtos)).toBeNull();

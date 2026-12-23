@@ -53,6 +53,18 @@ test("o motor abre com o deslizar da página e cada número leva à peça", asyn
   await expect(page).toHaveURL(/\/pecas\/cambota\/$/);
 });
 
+test("cada um dos catorze números do motor leva à peça com esse nome", async ({ page, request }) => {
+  await page.goto("./");
+  const fichas = await page.locator(".fichas").getByRole("link").evaluateAll((as) => as.map((a) => ({ nome: a.textContent!.replace(/^\d+|Ver$/g, "").trim(), href: (a as HTMLAnchorElement).href })));
+  expect(fichas).toHaveLength(14);
+  const raizes = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/[^a-z]+/).filter((p) => p.length >= 4).map((p) => p.slice(0, 4));
+  for (const { nome, href } of fichas) {
+    const html = (await (await request.get(href)).text()).replace(/<!--.*?-->/g, "");
+    const titulos = [...html.matchAll(href.includes("/pecas/") ? /<h1[^>]*>(.*?)<\/h1>/gs : /<h[23][^>]*>(.*?)<\/h[23]>/gs)].map((m) => m[1]!.replace(/<[^>]+>/g, " ")).join(" ");
+    expect(raizes(titulos).some((r) => raizes(nome).includes(r)), `${nome} leva a ${href}, com o título ${titulos.slice(0, 60)}`).toBe(true);
+  }
+});
+
 test("quem prefere menos movimento abre e fecha o motor com um botão", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("./");
@@ -64,10 +76,15 @@ test("quem prefere menos movimento abre e fecha o motor com um botão", async ({
   await expect(palco).toHaveAttribute("data-aberto", "false");
 });
 
-test("as doze peças do cartaz juntam-se à encomenda com um toque", async ({ page }) => {
+test("as doze peças do cartaz juntam-se à encomenda com um toque, e um engano desfaz-se", async ({ page }) => {
   await page.goto("./");
   const cartaz = page.getByRole("region", { name: "Temos todo tipo de peças e acessórios" });
   await expect(cartaz.getByRole("listitem")).toHaveCount(12);
+  await expect(cartaz.getByRole("link", { name: "Terminal de direcção" })).toBeVisible();
+  await expect(cartaz.getByRole("link", { name: /Casquilhos/ })).toHaveCount(0);
+  await cartaz.getByRole("button", { name: "Juntar à encomenda: Cambota" }).click();
+  await page.getByRole("button", { name: "Desfazer" }).click();
+  await expect(cartaz.getByRole("button", { name: "Juntar à encomenda: Cambota" })).toBeVisible();
   await cartaz.getByRole("button", { name: "Juntar à encomenda: Radiador" }).click();
   await cartaz.getByRole("button", { name: /^Juntar mais um: Radiador/ }).click();
   await expect(cartaz.getByRole("button", { name: "Juntar mais um: Radiador. Já tem 2" })).toBeVisible();
@@ -88,6 +105,7 @@ test.describe("horário, com a hora de Luanda", () => {
     ["2026-12-21T09:30:00Z", "Aberto agora, fecha às 16:00"],
     ["2026-12-21T14:45:00Z", "Fecha daqui a 15 minutos"],
     ["2026-12-26T14:30:00Z", "Fechado agora, abre na segunda-feira às 08:00"],
+    ["2026-12-25T10:00:00Z", "Hoje é feriado, ligue antes de ir"],
   ] as const) {
     test(texto, async ({ page }) => {
       await page.clock.setFixedTime(new Date(quando));
@@ -95,6 +113,12 @@ test.describe("horário, com a hora de Luanda", () => {
       await expect(page.locator("#loja").getByText(texto)).toBeVisible();
     });
   }
+});
+
+test("quem é da loja encontra a administração a partir da página inicial", async ({ page }) => {
+  await page.goto("./");
+  await page.locator("main").getByRole("link", { name: "Ver o lado da loja" }).click();
+  await expect(page).toHaveURL(/\/administracao\/$/);
 });
 
 test("contactos e mapa abrem no sítio certo", async ({ page }) => {

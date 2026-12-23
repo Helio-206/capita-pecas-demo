@@ -3,6 +3,8 @@ import { formatarKwanzas } from "./preco";
 import { viaturaCompleta, type Viatura } from "./viatura";
 
 export const QUANTIDADE_MAXIMA = 99;
+/** Uma mensagem maior do que isto já não abre no WhatsApp. */
+export const LINHAS_MAXIMAS = 60;
 
 const curto = (maximo: number) => z.string().check(z.maxLength(maximo));
 const quantidade = z.int().check(z.minimum(1), z.maximum(QUANTIDADE_MAXIMA));
@@ -11,7 +13,7 @@ const esquemaLinha = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("livre"), chave: z.string(), descricao: curto(160), referencia: curto(60), quantidade }),
 ]);
 export const esquemaEncomenda = z.object({
-  linhas: z.array(esquemaLinha).check(z.maxLength(60)),
+  linhas: z.array(esquemaLinha).check(z.maxLength(LINHAS_MAXIMAS)),
   entrega: z.object({ modo: z.enum(["", "loja", "domicilio"]), zona: curto(120) }),
   nome: curto(60),
   notas: curto(400),
@@ -32,6 +34,9 @@ export function adicionarProduto(e: Encomenda, produtoId: string, unidades = 1):
   return { ...e, linhas: [...e.linhas, { tipo: "produto", chave, produtoId, quantidade: limitar(unidades) }] };
 }
 
+/** Já não cabe outra linha. Mais unidades de um artigo que lá está cabem sempre. */
+export const semLugar = (e: Encomenda, produtoId?: string): boolean => e.linhas.length >= LINHAS_MAXIMAS && !e.linhas.some((l) => l.chave === `produto:${produtoId}`);
+
 /** Uma peça que não está no catálogo: o cliente descreve-a e, se puder, dá a referência gravada. */
 export function adicionarLivre(e: Encomenda, peca: { descricao: string; referencia: string }): Encomenda {
   const usados = e.linhas.filter((l) => l.tipo === "livre").map((l) => Number(l.chave.split(":")[1]));
@@ -46,11 +51,11 @@ export function alterarQuantidade(e: Encomenda, chave: string, nova: number): En
 export function remover(e: Encomenda, chave: string): { encomenda: Encomenda; removida: LinhaRemovida | null } {
   const posicao = e.linhas.findIndex((l) => l.chave === chave);
   if (posicao < 0) return { encomenda: e, removida: null };
-  return { encomenda: { ...e, linhas: e.linhas.toSpliced(posicao, 1) }, removida: { linha: e.linhas[posicao]!, posicao } };
+  return { encomenda: { ...e, linhas: e.linhas.filter((l) => l.chave !== chave) }, removida: { linha: e.linhas[posicao]!, posicao } };
 }
 
 export function repor(e: Encomenda, { linha, posicao }: LinhaRemovida): Encomenda {
-  return e.linhas.some((l) => l.chave === linha.chave) ? e : { ...e, linhas: e.linhas.toSpliced(posicao, 0, linha) };
+  return e.linhas.some((l) => l.chave === linha.chave) ? e : { ...e, linhas: [...e.linhas.slice(0, posicao), linha, ...e.linhas.slice(posicao)] };
 }
 
 export function totalArtigos(e: Encomenda): number {
@@ -66,7 +71,7 @@ export function somaConhecida(e: Encomenda, produtos: { id: string; preco: numbe
   for (const l of e.linhas) {
     const preco = l.tipo === "produto" ? produtos.find((p) => p.id === l.produtoId)?.preco : null;
     if (preco) valor += preco * l.quantidade;
-    else semPreco += 1;
+    else semPreco += l.quantidade;
   }
   return valor > 0 ? { valor, semPreco } : null;
 }

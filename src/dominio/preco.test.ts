@@ -27,6 +27,13 @@ describe("lerKwanzas", () => {
   test("vazio quer dizer sob consulta", () => {
     expect(lerKwanzas("   ")).toEqual({ ok: true, valor: null });
   });
+  test("um valor com zeros a mais é recusado, com a razão", () => {
+    expect(lerKwanzas("999.999.999")).toEqual({ ok: true, valor: 999_999_999 });
+    expect(lerKwanzas("1.000.000.000")).toEqual({ ok: false, erro: "O valor é demasiado alto. Confirme os zeros." });
+  });
+  test("diz como se escreve um preço", () => {
+    expect(lerKwanzas("barato")).toEqual({ ok: false, erro: "Escreva só o valor, por exemplo 85.000,00, ou deixe vazio." });
+  });
   test("recusa texto, zero e valores negativos", () => {
     for (const mau of ["barato", "0", "-500", "12,345,67"]) expect(lerKwanzas(mau).ok).toBe(false);
   });

@@ -13,7 +13,7 @@ export function Campo({ id, etiqueta, opcional = false, ajuda, erro, children, c
       {erro && (
         <p id={`${id}-erro`} role="alert" className="mt-1.5 flex items-start gap-1.5 text-[0.9375rem] leading-snug font-semibold text-vermelho-2">
           <Icone nome="aviso" className="mt-0.5 size-4.5" />
-          {erro}
+          <span className="inline-block first-letter:uppercase">{erro}</span>
         </p>
       )}
     </div>

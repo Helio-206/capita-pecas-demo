@@ -27,10 +27,10 @@ export function Morada({ className = "" }: { className?: string }) {
 }
 
 export function TabelaHorario({ className = "" }: { className?: string }) {
-  const { horario } = useLoja();
+  const { horario, encerra } = useLoja();
   return (
     <dl className={`algarismos ${className}`}>
-      {resumoHorario(horario).map((l) => (
+      {resumoHorario(horario, encerra).map((l) => (
         <div key={l.dias} className="flex justify-between gap-6 border-b border-current/25 py-2.5 last:border-0">
           <dt>{l.dias}</dt>
           <dd className="text-right font-bold">{l.horas}</dd>

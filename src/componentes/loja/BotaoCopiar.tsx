@@ -9,15 +9,18 @@ async function copiar(texto: string): Promise<boolean> {
     await navigator.clipboard.writeText(texto);
     return true;
   } catch {
-    // Navegadores antigos ou sem permissão: o método de sempre.
+    // Sem HTTPS, sem permissão ou num navegador antigo: o método de sempre.
+    const antes = document.activeElement;
     const area = document.createElement("textarea");
     area.value = texto;
-    area.setAttribute("readonly", "");
-    area.style.cssText = "position:fixed;opacity:0";
+    area.readOnly = true;
+    area.style.cssText = "position:fixed;inset:0 auto auto 0;opacity:0;font-size:16px";
     document.body.append(area);
-    area.select();
+    area.focus({ preventScroll: true });
+    area.setSelectionRange(0, texto.length); // No iPhone, select() não chega.
     const conseguiu = document.execCommand("copy");
     area.remove();
+    if (antes instanceof HTMLElement) antes.focus({ preventScroll: true });
     return conseguiu;
   }
 }

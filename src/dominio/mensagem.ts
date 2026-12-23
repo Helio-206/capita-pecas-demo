@@ -46,9 +46,9 @@ export function mensagemEncomenda({ encomenda, viatura, produtos }: { encomenda:
   const blocos = [
     AVISO,
     ["Olá, Capita Peças! Gostava de um orçamento.", encomenda.codigo && `Pedido ${encomenda.codigo}`].filter(Boolean).join("\n"),
-    ["*Artigos*", ...encomenda.linhas.map((l, i) => textoLinha(l, i + 1, produtos)), soma && `Soma dos preços vistos no site: ${textoSoma(soma)}`].filter(Boolean).join("\n"),
+    ["*Artigos*", ...encomenda.linhas.map((l, i) => textoLinha(l, i + 1, produtos)), soma && `Soma dos preços do site: ${textoSoma(soma)}`].filter(Boolean).join("\n"),
     blocoViatura(viatura, "Confirme, por favor, se as peças servem nesta viatura."),
-    `*Entrega*\n${entrega.modo === "loja" ? "Levanto na loja, no Golfe 1" : entrega.modo === "domicilio" ? `Ao domicílio${zona ? `, em ${zona}` : ""} (condições e custo a confirmar)` : "Por combinar"}`,
+    `*Entrega*\n${entrega.modo === "loja" ? "Levanto na loja" : entrega.modo === "domicilio" ? `Ao domicílio${zona ? `, em ${zona}` : ""} (condições e custo a confirmar)` : "Por combinar"}`,
     numaLinha(encomenda.nome) && `*Nome*\n${numaLinha(encomenda.nome)}`,
     variasLinhas(encomenda.notas) && `*Notas*\n${variasLinhas(encomenda.notas)}`,
   ];

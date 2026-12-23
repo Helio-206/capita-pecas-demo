@@ -4,7 +4,7 @@ import { Engrenagem } from "../marca/Engrenagem";
 export function EncomendaVazia() {
   return (
     <div className="margens pt-6 pb-24 md:pt-10">
-      <h1 className="titulo text-[2.5rem] md:text-[3.75rem]">A sua encomenda</h1>
+      <h1 tabIndex={-1} className="titulo w-fit text-[2.5rem] md:text-[3.75rem]">A sua encomenda</h1>
       <div className="mt-10 flex flex-col items-start gap-6 md:flex-row md:items-center md:gap-12">
         <Engrenagem className="w-48 text-vermelho md:w-64" />
         <div className="max-w-md">

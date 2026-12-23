@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { errosDoProduto, type Catalogo, type Produto } from "@/dominio/esquemas";
 import { formatarKwanzas, lerKwanzas } from "@/dominio/preco";
 import { guardarArtigo, identificadorNovo, retirarArtigo } from "@/dominio/rascunho";
@@ -10,7 +10,6 @@ import { Icone } from "../Icone";
 import { EscolherImagens } from "./EscolherImagens";
 
 const linhas = (texto: string) => texto.split("\n").map((l) => l.trim()).filter(Boolean);
-const PRECO_INVALIDO = "Escreva só o valor, por exemplo 85.000,00, ou deixe vazio.";
 
 export function EditorArtigo({ catalogo, inicial, novo, aoFechar }: { catalogo: Catalogo; inicial: Produto; novo: boolean; aoFechar: () => void }) {
   const id = useId();
@@ -24,17 +23,22 @@ export function EditorArtigo({ catalogo, inicial, novo, aoFechar }: { catalogo: 
   const [erros, setErros] = useState<Record<string, string>>({});
   const [mexido, setMexido] = useState(false);
   const [aDescartar, setADescartar] = useState(false);
+  const [semEspaco, setSemEspaco] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const d = dialogo.current!;
     if (!d.open) d.showModal();
     document.documentElement.style.overflow = "hidden";
-    return () => { document.documentElement.style.overflow = ""; };
+    return () => {
+      document.documentElement.style.overflow = "";
+      d.close(); // Antes de sair da página: é isto que devolve o foco ao botão que abriu a janela.
+    };
   }, []);
 
   const mudar = (parte: Partial<Produto>) => { setMexido(true); setArtigo((a) => ({ ...a, ...parte })); };
   const categoria = catalogo.categorias.find((c) => c.id === artigo.categoria) ?? catalogo.categorias[0]!;
-  const sair = () => (mexido ? setADescartar(true) : aoFechar());
+  /** A primeira vez pergunta. Insistir, com Escape ou no X, é a resposta. */
+  const sair = () => (mexido && !aDescartar ? setADescartar(true) : aoFechar());
 
   function guardar(e: FormEvent) {
     e.preventDefault();
@@ -49,24 +53,25 @@ export function EditorArtigo({ catalogo, inicial, novo, aoFechar }: { catalogo: 
       sinais: linhas(sinais), confirmar: linhas(confirmar), sinonimos: sinonimos.split(",").map((s) => s.trim()).filter(Boolean),
     };
     const novos = errosDoProduto(pronto);
-    if (!lido.ok) novos.preco = PRECO_INVALIDO;
+    if (!lido.ok) novos.preco = lido.erro;
     if (outros.some((p) => p.referencia.toLowerCase() === pronto.referencia.toLowerCase())) novos.referencia = "Já existe um artigo com esta referência.";
     setErros(novos);
     if (Object.keys(novos).length) {
       requestAnimationFrame(() => formulario.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
-    if (mudarCatalogo((c) => guardarArtigo(c, pronto), `${pronto.nome}: guardado`)) aoFechar();
+    if (mudarCatalogo((c) => guardarArtigo(c, pronto), `${pronto.nome}: guardado neste navegador`)) aoFechar();
+    else setSemEspaco(true);
   }
 
   function retirar() {
     if (mudarCatalogo((c) => retirarArtigo(c, inicial.id), `${inicial.nome}: retirado do catálogo`)) aoFechar();
   }
 
-  const invalido = (campo: string) => ({ "aria-invalid": Boolean(erros[campo]), "aria-describedby": erros[campo] ? `${id}-${campo}-erro` : undefined });
+  const invalido = (campo: string, ajuda = false) => ({ "aria-invalid": Boolean(erros[campo]), "aria-describedby": [ajuda && `${id}-${campo}-ajuda`, erros[campo] && `${id}-${campo}-erro`].filter(Boolean).join(" ") || undefined });
 
   return (
-    <dialog ref={dialogo} aria-labelledby={`${id}-titulo`} onCancel={(e) => { e.preventDefault(); sair(); }} className="gaveta bg-papel">
+    <dialog ref={dialogo} aria-labelledby={`${id}-titulo`} onCancel={(e) => { e.preventDefault(); sair(); }} onClose={aoFechar} className="gaveta bg-papel">
       <form ref={formulario} noValidate onSubmit={guardar} className="flex h-full flex-col">
         <header className="flex items-center gap-3 border-b border-linha px-5 py-3">
           <h2 id={`${id}-titulo`} className="titulo flex-1 text-[1.625rem]">{novo ? "Novo artigo" : "Editar artigo"}</h2>
@@ -74,7 +79,7 @@ export function EditorArtigo({ catalogo, inicial, novo, aoFechar }: { catalogo: 
         </header>
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-5 py-5">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <Campo id={`${id}-nome`} etiqueta="Nome" erro={erros.nome} className="sm:col-span-2">
               <input id={`${id}-nome`} className="campo" maxLength={80} autoComplete="off" value={artigo.nome} onChange={(e) => mudar({ nome: e.target.value })} {...invalido("nome")} />
             </Campo>
@@ -103,20 +108,20 @@ export function EditorArtigo({ catalogo, inicial, novo, aoFechar }: { catalogo: 
             <Campo id={`${id}-descricao`} etiqueta="Para que serve" opcional erro={erros.descricao} className="sm:col-span-2">
               <textarea id={`${id}-descricao`} className="campo" rows={4} maxLength={1200} value={artigo.descricao} onChange={(e) => mudar({ descricao: e.target.value })} {...invalido("descricao")} />
             </Campo>
-            <Campo id={`${id}-sinais`} etiqueta="Sinais de que está a falhar" opcional ajuda="Um por linha.">
-              <textarea id={`${id}-sinais`} className="campo" rows={4} aria-describedby={`${id}-sinais-ajuda`} value={sinais} onChange={(e) => { setMexido(true); setSinais(e.target.value); }} />
+            <Campo id={`${id}-sinais`} etiqueta="Sinais de que está a falhar" opcional ajuda="Um por linha." erro={erros.sinais}>
+              <textarea id={`${id}-sinais`} className="campo" rows={4} value={sinais} onChange={(e) => { setMexido(true); setSinais(e.target.value); }} {...invalido("sinais", true)} />
             </Campo>
-            <Campo id={`${id}-confirmar`} etiqueta="O que confirmar antes de comprar" opcional ajuda="Um por linha.">
-              <textarea id={`${id}-confirmar`} className="campo" rows={4} aria-describedby={`${id}-confirmar-ajuda`} value={confirmar} onChange={(e) => { setMexido(true); setConfirmar(e.target.value); }} />
+            <Campo id={`${id}-confirmar`} etiqueta="O que confirmar antes de comprar" opcional ajuda="Um por linha." erro={erros.confirmar}>
+              <textarea id={`${id}-confirmar`} className="campo" rows={4} value={confirmar} onChange={(e) => { setMexido(true); setConfirmar(e.target.value); }} {...invalido("confirmar", true)} />
             </Campo>
-            <Campo id={`${id}-sinonimos`} etiqueta="Outros nomes" opcional ajuda="Separados por vírgulas. A pesquisa também os encontra." className="sm:col-span-2">
-              <input id={`${id}-sinonimos`} className="campo" aria-describedby={`${id}-sinonimos-ajuda`} value={sinonimos} onChange={(e) => { setMexido(true); setSinonimos(e.target.value); }} />
+            <Campo id={`${id}-sinonimos`} etiqueta="Outros nomes" opcional ajuda="Separados por vírgulas. A pesquisa também os encontra." erro={erros.sinonimos} className="sm:col-span-2">
+              <input id={`${id}-sinonimos`} className="campo" value={sinonimos} onChange={(e) => { setMexido(true); setSinonimos(e.target.value); }} {...invalido("sinonimos", true)} />
             </Campo>
             <Campo id={`${id}-origem`} etiqueta="O que se sabe deste artigo" className="sm:col-span-2">
               <select id={`${id}-origem`} className="campo" value={artigo.origem} onChange={(e) => mudar({ origem: e.target.value as Produto["origem"] })}>
                 <option value="exemplo">É um exemplo, falta confirmar</option>
                 <option value="anunciado">É um exemplo de um tipo de peça que a loja anuncia</option>
-                <option value="publicado">Foi publicado pela loja</option>
+                <option value="publicado">É um artigo da loja</option>
               </select>
             </Campo>
             <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold sm:col-span-2">
@@ -127,6 +132,7 @@ export function EditorArtigo({ catalogo, inicial, novo, aoFechar }: { catalogo: 
         </div>
 
         <footer className="border-t border-linha bg-branco px-5 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          {semEspaco && <p role="alert" className="mb-3 flex gap-2 leading-snug font-semibold text-vermelho-2"><Icone nome="aviso" className="size-5.5" />Não há espaço neste navegador para guardar. Retire uma fotografia e tente outra vez.</p>}
           {aDescartar ? (
             <div role="alert" className="flex flex-wrap items-center justify-between gap-2.5">
               <p className="font-semibold">Tem alterações por guardar.</p>

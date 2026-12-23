@@ -6,6 +6,7 @@ const marcas = [
   { nome: "Suzuki", modelos: ["Celerio", "Swift"] },
   { nome: "Mercedes-Benz", modelos: ["Classe C"] },
   { nome: "Peugeot", modelos: ["206", "3008"] },
+  { nome: "Ford", modelos: ["Escape", "Ranger"] },
 ];
 
 describe("textoViatura", () => {
@@ -22,6 +23,11 @@ describe("viaturaCompleta", () => {
     const v = { ...viaturaVazia, marca: "Suzuki", modelo: "Celerio" };
     expect(viaturaCompleta(v)).toBe(false);
     expect(viaturaCompleta({ ...v, ano: "2016" })).toBe(true);
+  });
+  test("um ano impossível não conta como preenchido", () => {
+    const v = { ...viaturaVazia, marca: "Toyota", modelo: "Hilux" };
+    const hoje = new Date("2026-12-23T10:00:00Z");
+    expect(["1850", "2099", "2027"].map((ano) => viaturaCompleta({ ...v, ano }, hoje))).toEqual([false, false, true]);
   });
 });
 
@@ -51,6 +57,11 @@ describe("interpretarPesquisa", () => {
   test("um modelo que é só número precisa da marca ao lado", () => {
     expect(interpretarPesquisa("sensor 206", marcas).viatura).toBeNull();
     expect(interpretarPesquisa("sensor peugeot 206", marcas).viatura).toEqual({ marca: "Peugeot", modelo: "206", ano: "" });
+  });
+  test("“escape” é a peça, a não ser que venha logo a seguir a Ford", () => {
+    expect(interpretarPesquisa("escape", marcas)).toEqual({ termos: "escape", viatura: null });
+    expect(interpretarPesquisa("escape ford ranger", marcas)).toEqual({ termos: "escape", viatura: { marca: "Ford", modelo: "Ranger", ano: "" } });
+    expect(interpretarPesquisa("pastilhas ford escape 2012", marcas)).toEqual({ termos: "pastilhas", viatura: { marca: "Ford", modelo: "Escape", ano: "2012" } });
   });
   test("sem viatura devolve a pesquisa intacta", () => {
     expect(interpretarPesquisa("bomba de água", marcas)).toEqual({ termos: "bomba de água", viatura: null });

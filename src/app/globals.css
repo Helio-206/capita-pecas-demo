@@ -43,7 +43,13 @@
     --margem: 1.25rem;
     --topo: 3.75rem;
     --barra: calc(4.25rem + env(safe-area-inset-bottom));
+    /* Um centésimo da altura do ecrã, com as barras do navegador à vista (svh) ou como estiverem (dvh). */
+    --svh: 1vh;
+    --dvh: 1vh;
     color-scheme: light;
+  }
+  @supports (height: 1svh) {
+    :root { --svh: 1svh; --dvh: 1dvh; }
   }
   @media (min-width: 48rem) {
     :root { --margem: 2.5rem; --topo: 4.75rem; --barra: 0px; }
@@ -66,7 +72,10 @@
     font-synthesis: none;
     text-rendering: optimizeLegibility;
   }
-  body { min-height: 100dvh; padding-bottom: var(--barra); overflow-x: clip; }
+  body { min-height: calc(100 * var(--dvh)); padding-bottom: var(--barra); overflow-x: clip; }
+  @supports not (overflow: clip) {
+    body { overflow-x: hidden; }
+  }
   h1, h2, h3 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
   a, button, input, select, textarea, summary, label { touch-action: manipulation; }
@@ -174,6 +183,9 @@
   /* ---------- peças ---------- */
   .peca { display: block; }
   .peca img { width: 100%; height: 100%; object-fit: contain; }
+
+  /* Duas colunas no telemóvel, ou uma só quando as letras estão muito aumentadas. */
+  .duas-colunas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, max(var(--minimo, 8rem), 40%)), 1fr)); }
 }
 
 /* ---------- transições entre páginas ---------- */
@@ -188,7 +200,9 @@
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
 }
 
-/* O aviso sobe da barra, de onde saiu o gesto. */
+/* O aviso sobe da barra, de onde saiu o gesto. Na encomenda pousa acima da barra do pedido, sem a tapar. */
+.avisos { bottom: calc(var(--barra) + 0.75rem + var(--acima, 0px)); }
+@media (max-width: 63.99rem) { body:has(.barra-pedido:not([inert])) { --acima: 4.75rem; } }
 .aviso { animation: aviso-entra 0.55s var(--ease-mola) backwards; }
 @keyframes aviso-entra { from { transform: translateY(calc(100% + var(--barra) + 1rem)); } }
 
@@ -226,7 +240,7 @@ dialog[open]::backdrop { animation: escurece 0.25s ease-out; }
 @keyframes espera { from { background-position: 120% 0; } to { background-position: -60% 0; } }
 
 /* Gaveta da administração: ecrã inteiro no telemóvel, à direita no computador. */
-.gaveta { margin: 0 0 0 auto; width: min(42rem, 100%); max-width: none; height: 100dvh; max-height: none; }
+.gaveta { margin: 0 0 0 auto; width: min(42rem, 100%); max-width: none; height: calc(100 * var(--dvh)); max-height: none; }
 .gaveta[open] { animation: gaveta 0.5s var(--ease-mola); }
 @keyframes gaveta { from { transform: translateX(100%); } }
 

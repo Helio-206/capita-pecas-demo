@@ -9,6 +9,7 @@ import { mostrarAviso } from "@/estado/avisos";
 import { ficheiro } from "@/caminho";
 import { Icone } from "../Icone";
 import { CartaoPeca } from "./CartaoPeca";
+import { PedirPorPalavras } from "./PedirPorPalavras";
 import { SemResultados } from "./SemResultados";
 
 /** O endereço diz sempre o que está no ecrã: dá para partilhar um filtro pelo WhatsApp. */
@@ -17,7 +18,7 @@ export function enderecoCatalogo(f: Filtros) {
   return `/catalogo/${f.categoria ? `${f.categoria}/` : ""}${procura ? `?${procura}` : ""}`;
 }
 
-export function VistaCatalogo({ filtros, aoMudar }: { filtros: Filtros; aoMudar?: (f: Filtros, modo: "escolha" | "escrita") => void }) {
+export function VistaCatalogo({ filtros, aoMudar }: { filtros: Filtros; aoMudar: (f: Filtros, modo: "escolha" | "escrita") => void }) {
   const id = useId();
   const catalogo = useCatalogo();
   const viatura = useViatura();
@@ -34,7 +35,7 @@ export function VistaCatalogo({ filtros, aoMudar }: { filtros: Filtros; aoMudar?
     return {
       href: ficheiro(enderecoCatalogo(f)),
       onClick: (e: MouseEvent) => {
-        if (!aoMudar || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+        if (e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
         aoMudar(f, "escolha");
       },
@@ -58,10 +59,10 @@ export function VistaCatalogo({ filtros, aoMudar }: { filtros: Filtros; aoMudar?
               <Icone nome="procurar" className="pointer-events-none absolute top-1/2 left-3.5 size-5.5 -translate-y-1/2 text-tinta-2" />
               <input
                 id={`${id}-q`} name="q" type="search" className="campo pr-12 pl-11.5 [&::-webkit-search-cancel-button]:hidden" placeholder="Nome ou referência" maxLength={80} autoComplete="off" enterKeyHint="search"
-                value={filtros.q} readOnly={!aoMudar} onChange={(e) => aoMudar?.({ ...filtros, q: e.target.value }, "escrita")}
+                value={filtros.q} onChange={(e) => aoMudar({ ...filtros, q: e.target.value }, "escrita")}
               />
               {filtros.q && (
-                <button type="button" onClick={() => aoMudar?.({ ...filtros, q: "" }, "escolha")} aria-label="Limpar pesquisa" className="absolute top-1 right-1 grid size-11 place-items-center rounded-controlo hover:bg-bancada">
+                <button type="button" onClick={() => aoMudar({ ...filtros, q: "" }, "escolha")} aria-label="Limpar pesquisa" className="absolute top-1 right-1 grid size-11 place-items-center rounded-controlo hover:bg-bancada">
                   <Icone nome="fechar" className="size-5" />
                 </button>
               )}
@@ -107,25 +108,29 @@ export function VistaCatalogo({ filtros, aoMudar }: { filtros: Filtros; aoMudar?
             </div>
           )}
 
-          <div className="mb-4 flex min-h-11 items-center justify-between gap-4">
-            <p role="status" className="algarismos leading-snug">
+          <div className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p role="status" className="algarismos flex-[1_1_6rem] leading-snug">
               <strong className="font-bold">{total}</strong> {total === 1 ? "artigo" : "artigos"}
-              {resultado.aproximado && <> parecidos com “{lida.termos}”</>}
+              {resultado.aproximado && <> {total === 1 ? "parecido" : "parecidos"} com “{lida.termos}”</>}
+              {resultado.parcial && <> perto de “{lida.termos}”</>}
             </p>
-            <label className="flex items-center gap-2 text-[0.9375rem]">
+            <label className="flex max-w-full items-center gap-2 text-[0.9375rem]">
               <span className="sr-only sm:not-sr-only">Ordenar</span>
-              <select className="campo min-h-11 w-auto py-1.5 pr-10 text-[0.9375rem] font-semibold" value={ordens.some((o) => o.id === filtros.ordem) ? filtros.ordem : "relevancia"} disabled={!aoMudar} onChange={(e) => aoMudar?.({ ...filtros, ordem: e.target.value as Ordem }, "escolha")}>
+              <select id={`${id}-ordem`} className="campo min-h-11 w-auto min-w-0 py-1.5 pr-10 text-[0.9375rem] font-semibold" value={ordens.some((o) => o.id === filtros.ordem) ? filtros.ordem : "relevancia"} onChange={(e) => aoMudar({ ...filtros, ordem: e.target.value as Ordem }, "escolha")}>
                 {ordens.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}
               </select>
             </label>
           </div>
 
           {total > 0 ? (
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
-              {resultado.produtos.map((p, i) => <li key={p.id}><CartaoPeca produto={p} prioridade={i < 4} /></li>)}
-            </ul>
+            <>
+              <ul className="duas-colunas gap-x-3 gap-y-7 sm:gap-x-5 md:grid-cols-3 xl:grid-cols-4">
+                {resultado.produtos.map((p, i) => <li key={p.id}><CartaoPeca produto={p} prioridade={i < 4} /></li>)}
+              </ul>
+              {lida.termos && <PedirPorPalavras key={lida.termos} termos={lida.termos} certo={!resultado.parcial && !resultado.aproximado} />}
+            </>
           ) : (
-            <SemResultados termos={lida.termos} categoria={categoria?.nome} aoLimpar={aoMudar && (() => aoMudar({ ...filtros, q: "", categoria: "", tipo: "" }, "escolha"))} />
+            <SemResultados key={lida.termos} termos={lida.termos} categoria={categoria?.nome} aoLimpar={() => aoMudar({ ...filtros, q: "", categoria: "", tipo: "" }, "escolha")} />
           )}
         </section>
       </div>

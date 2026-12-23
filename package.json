@@ -6,6 +6,14 @@
   "engines": {
     "node": ">=20.9.0"
   },
+  "browserslist": [
+    "chrome >= 100",
+    "edge >= 100",
+    "firefox >= 100",
+    "safari >= 15.4",
+    "ios_saf >= 15.4",
+    "samsung >= 18"
+  ],
   "scripts": {
     "dev": "next dev",
     "build": "next build",

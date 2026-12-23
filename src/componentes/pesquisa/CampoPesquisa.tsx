@@ -105,7 +105,7 @@ export function CampoPesquisa({ aoSair, focarAoAbrir = false, etiqueta = "Que pe
                 onPointerEnter={() => setEscolhida(i)}
                 className={`flex cursor-pointer items-center gap-3 px-3 py-1.5 ${i === escolhida ? "bg-bancada" : ""}`}
               >
-                <ImagemPeca nome={p.imagens[0]!} tamanhos="56px" className="size-14" />
+                <ImagemPeca nome={p.imagens[0]} tamanhos="56px" className="size-14" />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate leading-tight font-semibold">{p.nome}</span>
                   <span className="algarismos block truncate text-[0.875rem] text-tinta-2">{textoPreco(p.preco)}</span>

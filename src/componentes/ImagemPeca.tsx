@@ -10,7 +10,8 @@ export const nomesDeImagens = Object.keys(registo);
 export const imagemExiste = (nome: string) => nome.startsWith("data:image/") || nome in registo;
 
 type Props = {
-  nome: string;
+  /** Sem nome, ou com um que a biblioteca não tem, mostra-se que falta a fotografia. */
+  nome: string | undefined;
   /** Texto alternativo. Vazio quando o nome da peça já está escrito ao lado. */
   alt?: string;
   tamanhos: string;
@@ -18,7 +19,7 @@ type Props = {
   className?: string;
 };
 
-export function ImagemPeca({ nome, alt = "", tamanhos, prioridade = false, className = "" }: Props) {
+export function ImagemPeca({ nome = "", alt = "", tamanhos, prioridade = false, className = "" }: Props) {
   const carregamento = prioridade ? ({ loading: "eager", fetchPriority: "high" } as const) : ({ loading: "lazy" } as const);
   if (nome.startsWith("data:image/")) {
     // eslint-disable-next-line @next/next/no-img-element
@@ -39,7 +40,7 @@ function SemImagem({ alt, className }: { alt: string; className: string }) {
   return (
     <span role={alt ? "img" : undefined} aria-label={alt || undefined} className={`sem-imagem grid place-items-center text-tinta-2 ${className}`}>
       <Icone nome="imagem" className="size-6" />
-      <span className="px-4 text-center text-sm font-medium">Fotografia por tirar</span>
+      <span className="px-4 text-center text-sm font-medium">Sem fotografia</span>
     </span>
   );
 }

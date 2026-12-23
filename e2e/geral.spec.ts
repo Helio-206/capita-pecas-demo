@@ -1,9 +1,9 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import catalogo from "../dados/catalogo.json" with { type: "json" };
-import { expect, juntar, lerWhatsApp, test } from "./apoio";
+import { cartao, expect, juntar, lerWhatsApp, test } from "./apoio";
 
-const PAGINAS = ["./", "catalogo/", "catalogo/travoes/", "pecas/alternador/", "pecas/tubo-agua-celerio/", "assistente/", "encomenda/", "administracao/", "sobre-a-demonstracao/"];
+const PAGINAS = ["./", "catalogo/", "catalogo/travoes/", "pecas/alternador/", "pecas/tubo-agua-celerio/", "assistente/", "encomenda/", "administracao/", "administracao/#artigos", "administracao/#loja", "sobre-a-demonstracao/"];
 
 async function percorrer(page: Page) {
   // Desce a página toda, para as imagens com carregamento adiado aparecerem.
@@ -15,8 +15,27 @@ async function percorrer(page: Page) {
   });
 }
 
+/** Textos que saem do ecrã. O corpo da página corta o que sobra, por isso não basta ver se ela desliza. */
+function textoCortado(): string[] {
+  const cortados: string[] = [];
+  const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (textos.nextNode()) {
+    const no = textos.currentNode;
+    const pai = no.parentElement!;
+    if (!no.textContent!.trim() || !pai.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    // Dentro de uma fila que desliza, ou de uma caixa que recorta de propósito, sair é normal.
+    let dentro = false;
+    for (let e: Element | null = pai; e && e !== document.body; e = e.parentElement) if (getComputedStyle(e).overflowX !== "visible") { dentro = true; break; }
+    if (dentro) continue;
+    const zona = document.createRange();
+    zona.selectNodeContents(no);
+    if ([...zona.getClientRects()].some((r) => r.width > 1 && (r.right > document.documentElement.clientWidth + 1 || r.left < -1))) cortados.push(no.textContent!.trim().slice(0, 60));
+  }
+  return cortados;
+}
+
 for (const caminho of PAGINAS) {
-  test(`${caminho} abre bem: título, imagens, largura e regras de acessibilidade`, async ({ page }) => {
+  test(`${caminho} abre bem: título, imagens, largura e regras de acessibilidade`, async ({ page, isMobile }) => {
     test.setTimeout(60_000);
     if (caminho === "encomenda/") await juntar(page, "tubo-agua-celerio", "bateria");
     const resposta = await page.goto(caminho);
@@ -34,7 +53,10 @@ for (const caminho of PAGINAS) {
       return imagens.filter((i) => !i.naturalWidth).map((i) => i.currentSrc || i.src);
     });
     expect(partidas, "imagens partidas").toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), "a página não desliza para o lado").toBeLessThanOrEqual(0);
+    // No telemóvel o navegador alarga innerWidth para caber o que sobra; a largura verdadeira do ecrã é clientWidth.
+    const sobra = await page.evaluate((telemovel) => { const { scrollWidth, clientWidth } = document.documentElement; return Math.max(scrollWidth, telemovel ? innerWidth : 0) - clientWidth; }, isMobile);
+    expect(sobra, "a página não desliza para o lado").toBeLessThanOrEqual(0);
+    expect(await page.evaluate(textoCortado), "texto cortado na margem do ecrã").toEqual([]);
 
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     await page.waitForTimeout(900); // As transições acabam antes de medir contrastes.
@@ -44,7 +66,7 @@ for (const caminho of PAGINAS) {
 }
 
 test("as janelas de pesquisa e de edição também cumprem as regras de acessibilidade", async ({ page }) => {
-  await page.goto("administracao/");
+  await page.goto("administracao/#artigos");
   await page.getByRole("button", { name: "Editar Alternador", exact: true }).click();
   await page.waitForTimeout(700);
   const edicao = await new AxeBuilder({ page }).include("dialog[open]").analyze();
@@ -85,10 +107,22 @@ test("teclado: saltar para o conteúdo, procurar com a barra e sair com Escape",
   await expect(janela).toBeHidden();
 });
 
+test("uma categoria que já não existe também mostra o caminho de volta, sem erros na consola", async ({ page }) => {
+  expect((await page.goto("catalogo/nao-existe/"))?.status()).toBe(404);
+  await expect(page.getByRole("heading", { name: "Esta peça não encaixa aqui" })).toBeVisible();
+});
+
 test("teclado: do catálogo à encomenda sem rato", async ({ page }) => {
   await page.goto("catalogo/travoes/");
   const juntarDisco = page.getByRole("button", { name: "Juntar à encomenda: Disco de travão" });
   await juntarDisco.focus();
+  await page.keyboard.press("Enter");
+  // O botão dá lugar às quantidades: o foco segue para lá e o leitor de ecrã ouve o que aconteceu.
+  await expect(page.getByRole("button", { name: "Mais um: Disco de travão" })).toBeFocused();
+  await expect(page.locator("[data-anuncio]")).toHaveText("Disco de travão: 1 na encomenda");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Enter");
+  await expect(juntarDisco).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("group", { name: "Quantidade de Disco de travão" })).toBeVisible();
   await page.goto("encomenda/");
@@ -99,15 +133,33 @@ test("teclado: do catálogo à encomenda sem rato", async ({ page }) => {
   await expect(page.getByRole("radio", { name: /Entrega ao domicílio/ })).toBeChecked();
 });
 
+test("teclado: retirar artigos não deixa o foco perdido", async ({ page }) => {
+  await juntar(page, "radiador", "bateria");
+  await page.goto("encomenda/");
+  await page.getByRole("button", { name: "Retirar Radiador" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("region", { name: "Artigos" })).toBeFocused();
+  await page.getByRole("button", { name: "Retirar Bateria" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await page.getByRole("button", { name: "Repor" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("link", { name: "Bateria" })).toBeVisible();
+  expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe("BODY");
+});
+
 test("os alvos de toque têm tamanho para um dedo", async ({ page }, info) => {
   test.skip(info.project.name !== "telemovel", "só interessa no telemóvel");
-  for (const caminho of ["./", "catalogo/", "pecas/alternador/"]) {
+  await juntar(page, "alternador");
+  for (const caminho of ["./", "catalogo/electrico-ignicao/", "pecas/alternador/", "encomenda/", "assistente/", "administracao/", "administracao/#artigos", "administracao/#loja"]) {
     await page.goto(caminho);
-    const pequenos = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("main button, header a, header button, nav[aria-label=Atalhos] a")].filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((e) => {
+    await page.waitForTimeout(900); // Os botões que dependem do que está guardado aparecem a crescer.
+    const pequenos = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("main button, main select, main textarea, main input:not(.sr-only), header a, header button, nav[aria-label=Atalhos] a")].filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true })).map((e) => {
       const antes = getComputedStyle(e, "::before");
       const folga = antes.content !== "none" && antes.position === "absolute" ? -2 * parseFloat(antes.top || "0") : 0;
-      const { width, height } = e.getBoundingClientRect();
-      return { nome: e.getAttribute("aria-label") ?? e.textContent, w: Math.round(width + folga), h: Math.round(height + folga) };
+      // Numa caixa de escolha, toca-se em toda a linha que a acompanha.
+      const { width, height } = (e.closest("label") ?? e).getBoundingClientRect();
+      return { nome: e.getAttribute("aria-label") ?? (e.closest("label") ?? e).textContent, w: Math.round(width + folga), h: Math.round(height + folga) };
     }).filter((t) => t.w < 44 || t.h < 44));
     expect(pequenos, caminho).toEqual([]);
   }
@@ -148,6 +200,21 @@ test.describe("antes de a página acabar de carregar", () => {
     await expect(page.getByRole("group", { name: "Quantidade de Pastilhas de travão" })).toHaveText("1");
   });
 
+  test("no catálogo, o sinal mais e o texto da pesquisa também contam", async ({ page }) => {
+    const soltar = await semJavaScript(page);
+    await page.goto("catalogo/travoes/", { waitUntil: "commit" });
+    await page.getByRole("button", { name: "Juntar à encomenda: Pastilhas de travão" }).click();
+    soltar();
+    await expect(page.getByRole("group", { name: "Quantidade de Pastilhas de travão" })).toContainText("1");
+
+    const outraVez = await semJavaScript(page);
+    await page.goto("catalogo/", { waitUntil: "commit" });
+    await page.getByRole("searchbox", { name: "Procurar no catálogo" }).fill("alternador");
+    outraVez();
+    await expect(page).toHaveURL(/\?q=alternador$/);
+    await expect(page.getByRole("searchbox", { name: "Procurar no catálogo" })).toHaveValue("alternador");
+  });
+
   test("a pesquisa segue para o catálogo mesmo sem JavaScript", async ({ page }) => {
     await semJavaScript(page);
     await page.goto("./", { waitUntil: "commit" });
@@ -155,4 +222,14 @@ test.describe("antes de a página acabar de carregar", () => {
     await page.getByRole("combobox", { name: "Que peça procura?" }).press("Enter");
     await expect(page).toHaveURL(/\/catalogo\/\?q=pastilhas$/, { timeout: 5000 });
   });
+});
+
+test("nos navegadores da Apple a página muda sem transição, porque lá não foi experimentada", async ({ page }) => {
+  await page.goto("catalogo/");
+  expect(await page.evaluate(() => typeof document.startViewTransition)).toBe("function");
+  await page.addInitScript(() => Object.defineProperty(Navigator.prototype, "vendor", { get: () => "Apple Computer, Inc." }));
+  await page.goto("catalogo/");
+  expect(await page.evaluate(() => typeof document.startViewTransition)).toBe("undefined");
+  await cartao(page, "Radiador").getByRole("link").click();
+  await expect(page.getByRole("heading", { level: 1, name: "Radiador" })).toBeVisible();
 });

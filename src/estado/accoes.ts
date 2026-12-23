@@ -1,8 +1,9 @@
 "use client";
 
 import * as encomenda from "@/dominio/encomenda";
+import type { Produto } from "@/dominio/esquemas";
 import { armazens } from "./loja";
-import { fecharAviso, mostrarAviso } from "./avisos";
+import { anunciar, fecharAviso, mostrarAviso } from "./avisos";
 
 const { encomenda: armazem } = armazens;
 
@@ -14,12 +15,39 @@ function guardar(mudar: (e: encomenda.Encomenda) => encomenda.Encomenda) {
   if (!gravou) mostrarAviso("Este navegador não deixou guardar a encomenda. Não feche a página antes de enviar.");
 }
 
-export function adicionar(produtoId: string, unidades = 1) {
-  guardar((e) => encomenda.adicionarProduto(e, produtoId, unidades));
+/** Falso, e com explicação, quando a encomenda já não leva mais linhas. */
+function cabe(produtoId?: string): boolean {
+  if (!encomenda.semLugar(armazem.obter(), produtoId)) return true;
+  mostrarAviso(`Uma encomenda leva até ${encomenda.LINHAS_MAXIMAS} artigos diferentes. Envie esta e comece outra.`);
+  return false;
+}
+
+type Artigo = Pick<Produto, "id" | "nome">;
+const unidades = (chave: string) => armazem.obter().linhas.find((l) => l.chave === chave)?.quantidade ?? 0;
+
+/** Junta uma unidade. Quem não vê o contador ouve quantas ficaram. */
+export function adicionar({ id, nome }: Artigo) {
+  if (!cabe(id)) return;
+  guardar((e) => encomenda.adicionarProduto(e, id));
+  anunciar(`${nome}: ${unidades(`produto:${id}`)} na encomenda`);
+}
+
+/** Para os sítios que só têm o sinal mais: o aviso deixa voltar atrás num toque sem querer. */
+export function adicionarComDesfazer({ id, nome }: Artigo) {
+  if (!cabe(id)) return;
+  const chave = `produto:${id}`;
+  const antes = unidades(chave);
+  guardar((e) => encomenda.adicionarProduto(e, id));
+  mostrarAviso(`${nome}: ${unidades(chave)} na encomenda`, {
+    texto: "Desfazer",
+    fazer: () => { guardar((e) => (antes ? encomenda.alterarQuantidade(e, chave, antes) : encomenda.remover(e, chave).encomenda)); fecharAviso(); },
+  });
 }
 
 export function adicionarPecaLivre(peca: { descricao: string; referencia: string }) {
+  if (!cabe()) return;
   guardar((e) => encomenda.adicionarLivre(e, peca));
+  anunciar(`${peca.descricao.trim()}: junta à encomenda`);
 }
 
 export function mudarQuantidade(chave: string, quantidade: number) {

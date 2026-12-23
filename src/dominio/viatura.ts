@@ -22,8 +22,8 @@ export function textoViatura(v: Viatura): string {
   return [nomeViatura(v), v.motor].filter(Boolean).join(", ");
 }
 
-export function viaturaCompleta(v: Viatura): boolean {
-  return Boolean(v.marca.trim() && v.modelo.trim() && /^\d{4}$/.test(v.ano));
+export function viaturaCompleta(v: Viatura, hoje = new Date()): boolean {
+  return Boolean(v.marca.trim() && v.modelo.trim() && validarAno(v.ano, hoje) === null);
 }
 
 /** Devolve a explicação do erro, ou null quando o ano é aceitável. */
@@ -35,6 +35,9 @@ export function validarAno(ano: string, hoje: Date): string | null {
 }
 
 export type PesquisaLida = { termos: string; viatura: Pick<Viatura, "marca" | "modelo" | "ano"> | null };
+
+/** Modelos que ao balcão são outra coisa: "escape" é a peça, a não ser que venha logo a seguir à marca. */
+const TAMBEM_SAO_PECAS = new Set(["escape"]);
 
 /** "pastilhas hilux 2015" → procura "pastilhas" e percebe que a viatura é uma Toyota Hilux de 2015. */
 export function interpretarPesquisa(pesquisa: string, marcas: Marca[]): PesquisaLida {
@@ -65,7 +68,7 @@ export function interpretarPesquisa(pesquisa: string, marcas: Marca[]): Pesquisa
   let modelo = "";
   for (const c of candidatos) {
     const onde = localizar(c.modelo);
-    if (onde) { marca = c.marca; modelo = c.modelo; onde.forEach((i) => usadas.add(i)); break; }
+    if (onde && (!TAMBEM_SAO_PECAS.has(normalizar(c.modelo)) || usadas.has(onde[0]! - 1))) { marca = c.marca; modelo = c.modelo; onde.forEach((i) => usadas.add(i)); break; }
   }
 
   if (!marca) return { termos: pesquisa.trim(), viatura: null };

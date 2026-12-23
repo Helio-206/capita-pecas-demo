@@ -62,7 +62,22 @@ test("a consulta também se pode juntar à encomenda", async ({ page }) => {
   await page.getByLabel("Ano").fill("2015");
   await page.getByLabel("Que peça é?").fill("grelha da frente");
   await page.getByRole("button", { name: "Juntar à encomenda" }).click();
-  await page.getByRole("link", { name: "Junta. Ver encomenda" }).click();
+  await page.getByRole("link", { name: "Ver encomenda" }).click();
   await expect(page.getByRole("region", { name: "Artigos" }).getByText("grelha da frente")).toBeVisible();
   await expect(page.getByLabel("Modelo", { exact: true })).toHaveValue("Hilux");
+});
+
+test("a pergunta a meio continua lá depois de recarregar ou de ir ver outra página", async ({ page }) => {
+  await page.goto("assistente/");
+  await page.getByLabel("Que peça é?").fill("bomba de agua");
+  await page.getByText("Bomba de água", { exact: true }).first().click();
+  await page.getByLabel(/^Referência gravada na peça/).fill("25100-2B700");
+  await page.getByLabel(/^O que se passa com a viatura/).fill("Perde água");
+  await page.reload();
+  await expect(page.getByLabel("Que peça é?")).toHaveValue("bomba de agua");
+  await expect(page.getByRole("checkbox", { name: "Bomba de água" })).toBeChecked();
+  await page.goto("catalogo/");
+  await page.goBack();
+  await expect(page.getByLabel(/^Referência gravada na peça/)).toHaveValue("25100-2B700");
+  await expect(page.getByLabel(/^O que se passa com a viatura/)).toHaveValue("Perde água");
 });

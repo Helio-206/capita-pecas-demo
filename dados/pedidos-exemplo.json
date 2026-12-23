@@ -1,0 +1,46 @@
+[
+  {
+    "id": "exemplo-1",
+    "exemplo": true,
+    "estado": "orcamentar",
+    "codigo": "CP-231226-EXA2",
+    "nome": "Exemplo 1",
+    "viatura": "Toyota Hilux 2015, gasóleo",
+    "chassi": "",
+    "artigos": [
+      { "nome": "Pastilhas de travão", "quantidade": 1, "referencia": "DEMO-TRV-01" },
+      { "nome": "Filtro de óleo", "quantidade": 2, "referencia": "DEMO-FIL-01" }
+    ],
+    "entrega": "Ao domicílio, em Golfe 2",
+    "notas": "Só preciso das pastilhas da frente."
+  },
+  {
+    "id": "exemplo-2",
+    "exemplo": true,
+    "estado": "espera",
+    "codigo": "CP-221226-EXB3",
+    "nome": "Exemplo 2",
+    "viatura": "Suzuki Celerio 2018, gasolina",
+    "chassi": "",
+    "artigos": [
+      { "nome": "Tubo de água para Suzuki Celerio", "quantidade": 1, "referencia": "DEMO-ARR-03" }
+    ],
+    "entrega": "Levanto na loja",
+    "notas": ""
+  },
+  {
+    "id": "exemplo-3",
+    "exemplo": true,
+    "estado": "entregar",
+    "codigo": "CP-211226-EXC4",
+    "nome": "Exemplo 3",
+    "viatura": "Hyundai i10 2014, gasolina",
+    "chassi": "",
+    "artigos": [
+      { "nome": "Alternador", "quantidade": 1, "referencia": "DEMO-ELE-04" },
+      { "nome": "espelho do lado esquerdo", "quantidade": 1, "referencia": "" }
+    ],
+    "entrega": "Ao domicílio, em Viana",
+    "notas": ""
+  }
+]

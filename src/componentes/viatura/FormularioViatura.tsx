@@ -50,7 +50,7 @@ export function FormularioViatura({ completo = false, className = "" }: { comple
             setEscreverModelo(novo === OUTRA);
             mudar({ modelo: novo === OUTRA ? "" : novo });
           }}>
-            <option value="">{viatura.marca ? "Escolha o modelo" : "Escolha primeiro a marca"}</option>
+            <option value="">{viatura.marca ? "Escolha o modelo" : "Primeiro a marca"}</option>
             {marca?.modelos.map((m) => <option key={m}>{m}</option>)}
             {marca && <option value={OUTRA}>Outro modelo</option>}
           </select>
@@ -62,7 +62,7 @@ export function FormularioViatura({ completo = false, className = "" }: { comple
 
       <Campo id={`${id}-ano`} etiqueta="Ano" erro={erroAno}>
         <input
-          id={`${id}-ano`} className="campo algarismos" inputMode="numeric" maxLength={4} placeholder="Por exemplo, 2016" autoComplete="off"
+          id={`${id}-ano`} className="campo algarismos" inputMode="numeric" maxLength={4} placeholder="Ex.: 2016" autoComplete="off"
           value={viatura.ano}
           aria-invalid={Boolean(erroAno)} aria-describedby={erroAno ? `${id}-ano-erro` : undefined}
           onChange={(e) => {
