@@ -1,0 +1,28 @@
+{
+  "versao": 1,
+  "marcas": [
+    {"nome":"Toyota", "modelos": ["Hilux", "Land Cruiser", "Land Cruiser Prado", "Corolla", "Yaris", "Vitz", "Fortuner", "RAV4", "Hiace", "Starlet", "Rush", "Avensis", "Camry", "Coaster"]},
+    {"nome":"Hyundai", "modelos": ["i10", "Grand i10", "i20", "Accent", "Elantra", "Creta", "Tucson", "ix35", "Santa Fe", "H-1", "Getz"]},
+    {"nome":"Kia", "modelos": ["Picanto", "Rio", "Cerato", "Sportage", "Sorento", "Seltos", "Soul", "K2700"]},
+    {"nome":"Suzuki", "modelos": ["Celerio", "Swift", "Alto", "S-Presso", "Baleno", "Dzire", "Ertiga", "Jimny", "Vitara", "Grand Vitara"]},
+    {"nome":"Nissan", "modelos": ["Navara", "Patrol", "X-Trail", "Qashqai", "Almera", "Micra", "Sunny", "Tiida", "Juke"]},
+    {"nome":"Mitsubishi", "modelos": ["L200", "Pajero", "Pajero Sport", "Outlander", "ASX", "Lancer"]},
+    {"nome":"Ford", "modelos": ["Ranger", "Everest", "EcoSport", "Fiesta", "Focus", "Escape", "Transit"]},
+    {"nome":"Volkswagen", "modelos": ["Polo", "Golf", "Amarok", "Tiguan", "Touareg", "Passat", "Jetta"]},
+    {"nome":"Mercedes-Benz", "modelos": ["Classe A", "Classe C", "Classe E", "ML", "GLE", "Vito", "Sprinter"]},
+    {"nome":"BMW", "modelos": ["Série 1", "Série 3", "Série 5", "X1", "X3", "X5"]},
+    {"nome":"Land Rover", "modelos": ["Defender", "Discovery", "Freelander", "Range Rover", "Range Rover Sport", "Range Rover Evoque"]},
+    {"nome":"Honda", "modelos": ["Civic", "Accord", "CR-V", "HR-V", "Fit"]},
+    {"nome":"Mazda", "modelos": ["BT-50", "Demio", "Mazda3", "CX-5"]},
+    {"nome":"Isuzu", "modelos": ["D-Max", "KB", "MU-X"]},
+    {"nome":"Chevrolet", "modelos": ["Spark", "Aveo", "Cruze", "Captiva"]},
+    {"nome":"Renault", "modelos": ["Duster", "Logan", "Sandero", "Kwid", "Clio"]},
+    {"nome":"Peugeot", "modelos": ["206", "207", "208", "301", "307", "308", "3008", "Partner"]},
+    {"nome":"Jeep", "modelos": ["Wrangler", "Cherokee", "Grand Cherokee", "Compass"]},
+    {"nome":"Audi", "modelos": ["A3", "A4", "A6", "Q5", "Q7"]},
+    {"nome":"Chery", "modelos": ["Tiggo 2", "Tiggo 4", "Tiggo 7", "Tiggo 8", "QQ"]},
+    {"nome":"Haval", "modelos": ["H1", "H2", "H6", "Jolion"]},
+    {"nome":"JAC", "modelos": ["S2", "S3", "T6", "T8"]},
+    {"nome":"Jetour", "modelos": ["X70", "X70 Plus", "Dashing"]}
+  ]
+}

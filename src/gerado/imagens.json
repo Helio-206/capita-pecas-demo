@@ -1,0 +1,404 @@
+{
+ "alternador": {
+  "largura": 520,
+  "altura": 520,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "alternador-2": {
+  "largura": 520,
+  "altura": 520,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "amortecedor": {
+  "largura": 480,
+  "altura": 480,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "amortecedor-2": {
+  "largura": 480,
+  "altura": 480,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "bateria": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "bateria-2": {
+  "largura": 600,
+  "altura": 600,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "bloco_motor": {
+  "largura": 510,
+  "altura": 510,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "bobine_ignicao": {
+  "largura": 314,
+  "altura": 314,
+  "larguras": [
+   240
+  ]
+ },
+ "bomba_agua": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "bomba_agua-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "bomba_combustivel": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "braco_suspensao": {
+  "largura": 600,
+  "altura": 600,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "carter": {
+  "largura": 476,
+  "altura": 476,
+  "larguras": [
+   240
+  ]
+ },
+ "colector_admissao": {
+  "largura": 415,
+  "altura": 415,
+  "larguras": [
+   240
+  ]
+ },
+ "disco": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "disco-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "filtro_ar": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "filtro_ar-2": {
+  "largura": 480,
+  "altura": 480,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "filtro_oleo": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "filtro_oleo-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "jante": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "jante-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "kit_embraiagem": {
+  "largura": 600,
+  "altura": 600,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "kit_embraiagem-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "lampada": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "lampada-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "motor_arranque": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "motor_arranque-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "pastilhas": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "pastilhas-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "pinca": {
+  "largura": 600,
+  "altura": 600,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "pinca-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "polia": {
+  "largura": 183,
+  "altura": 183,
+  "larguras": [
+   240
+  ]
+ },
+ "radiador": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "radiador-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "rolamento_roda": {
+  "largura": 480,
+  "altura": 480,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "rolamento_roda-2": {
+  "largura": 600,
+  "altura": 600,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "semi_eixo": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "semi_eixo-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "sensor_temperatura": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "sensor_temperatura-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "tampa_valvulas": {
+  "largura": 452,
+  "altura": 452,
+  "larguras": [
+   240
+  ]
+ },
+ "terminal_direccao": {
+  "largura": 600,
+  "altura": 600,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "terminal_direccao-2": {
+  "largura": 600,
+  "altura": 600,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "tubo_agua": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "tubo_agua-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "valvula_solenoide": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "valvula_solenoide-2": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "vela": {
+  "largura": 560,
+  "altura": 560,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "vela-2": {
+  "largura": 480,
+  "altura": 480,
+  "larguras": [
+   240,
+   480
+  ]
+ },
+ "volante_motor": {
+  "largura": 281,
+  "altura": 281,
+  "larguras": [
+   240
+  ]
+ }
+}

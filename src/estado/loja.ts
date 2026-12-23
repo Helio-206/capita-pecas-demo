@@ -1,0 +1,48 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { z } from "zod";
+import catalogoBase from "#dados/catalogo.json";
+import lojaBase from "#dados/loja.json";
+import { encomendaVazia, esquemaEncomenda } from "@/dominio/encomenda";
+import { esquemaCatalogo, esquemaLoja, type Catalogo, type Loja, type Produto } from "@/dominio/esquemas";
+import { esquemaViatura, viaturaVazia } from "@/dominio/viatura";
+import { criarArmazem, type Armazem } from "./armazem";
+
+const memoria = () => window.localStorage;
+const PREFIXO = "capita-demo:";
+
+const esquemaRascunho = z.object({ catalogo: esquemaCatalogo.nullable(), loja: esquemaLoja.nullable() });
+export type Rascunho = z.infer<typeof esquemaRascunho>;
+
+export const armazens = {
+  encomenda: criarArmazem({ chave: `${PREFIXO}encomenda`, esquema: esquemaEncomenda, inicial: encomendaVazia, memoria }),
+  viatura: criarArmazem({ chave: `${PREFIXO}viatura`, esquema: esquemaViatura, inicial: viaturaVazia, memoria }),
+  /** Alterações feitas em /administracao. Ficam só neste navegador. */
+  rascunho: criarArmazem<Rascunho>({ chave: `${PREFIXO}rascunho`, esquema: esquemaRascunho, inicial: { catalogo: null, loja: null }, memoria }),
+};
+
+if (typeof window !== "undefined") {
+  // Dois separadores abertos mostram sempre a mesma encomenda.
+  window.addEventListener("storage", (e) => {
+    for (const [nome, armazem] of Object.entries(armazens)) if (e.key === null || e.key === PREFIXO + nome) armazem.sincronizar();
+  });
+}
+
+export function useArmazem<T>(armazem: Armazem<T>): T {
+  return useSyncExternalStore(armazem.subscrever, armazem.obter, armazem.obterServidor);
+}
+
+export const useEncomenda = () => useArmazem(armazens.encomenda);
+export const useViatura = () => useArmazem(armazens.viatura);
+
+const base = { catalogo: catalogoBase as Catalogo, loja: lojaBase as Loja };
+
+/** O catálogo publicado, ou o rascunho deste navegador se houver alterações locais. */
+export const useCatalogo = (): Catalogo => useArmazem(armazens.rascunho).catalogo ?? base.catalogo;
+export const useLoja = (): Loja => useArmazem(armazens.rascunho).loja ?? base.loja;
+export const useProduto = (id: string): Produto | undefined => useCatalogo().produtos.find((p) => p.id === id);
+
+const semSubscricao = () => () => {};
+/** false enquanto a página é a que veio do servidor; true quando já corre no telemóvel. */
+export const useNoNavegador = () => useSyncExternalStore(semSubscricao, () => true, () => false);

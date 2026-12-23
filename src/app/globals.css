@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+@theme {
+  --color-*: initial;
+  --color-papel: #f3f5f7;
+  --color-branco: #ffffff;
+  --color-bancada: #e5e9ee;
+  --color-linha: #cbd3dc;
+  --color-tinta: #0f223d;
+  --color-tinta-2: #47566c;
+  --color-vermelho: #e30613;
+  --color-vermelho-2: #b8040f;
+  --color-rosa: #fde7e8;
+  --color-whatsapp: #25d366;
+  --color-bala: #d9fdd3;
+  --color-verde: #0b7a3b;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-titulo: var(--fonte-titulo), "Arial Black", sans-serif;
+  --font-texto: var(--fonte-texto), system-ui, sans-serif;
+
+  --radius-*: initial;
+  --radius-controlo: 0.625rem;
+  --radius-peca: 1.125rem;
+  --radius-painel: 1.5rem;
+  --radius-full: 999px;
+
+  --breakpoint-*: initial;
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+
+  /* Molas: chegam depressa e assentam sem ressaltar. */
+  --ease-mola: linear(0, 0.044, 0.142, 0.26, 0.38, 0.491, 0.588, 0.671, 0.74, 0.796, 0.841, 0.877, 0.905, 0.927, 0.944, 0.958, 0.968, 0.976, 0.982, 0.986, 0.99, 0.992, 0.994, 0.996, 0.997, 0.998, 0.998, 0.999, 1);
+  --ease-mola-viva: linear(0, 0.041, 0.137, 0.258, 0.384, 0.504, 0.611, 0.703, 0.779, 0.84, 0.887, 0.924, 0.951, 0.97, 0.984, 0.993, 0.999, 1.002, 1.004, 1.005, 1.005, 1.005, 1.004, 1.004, 1.003, 1.002, 1.002, 1.001, 1);
+}
+
+@layer base {
+  :root {
+    --margem: 1.25rem;
+    --topo: 3.75rem;
+    --barra: calc(4.25rem + env(safe-area-inset-bottom));
+    color-scheme: light;
+  }
+  @media (min-width: 48rem) {
+    :root { --margem: 2.5rem; --topo: 4.75rem; --barra: 0px; }
+  }
+  @media (min-width: 80rem) {
+    :root { --margem: max(3.5rem, calc((100vw - 80rem) / 2)); }
+  }
+
+  html {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-texto);
+    font-weight: 450;
+    font-size: 100%;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-padding-top: calc(var(--topo) + 1rem);
+    scroll-behavior: smooth;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+  body { min-height: 100dvh; padding-bottom: var(--barra); overflow-x: clip; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  a, button, input, select, textarea, summary, label { touch-action: manipulation; }
+  button, [role="button"], summary, select, label[for] { cursor: pointer; }
+  :disabled { cursor: not-allowed; }
+  ::selection { background: var(--color-vermelho); color: #fff; }
+
+  :focus-visible {
+    outline: 3px solid var(--color-tinta);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  .em-escuro :focus-visible, .em-escuro:focus-visible { outline-color: #fff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
+    }
+  }
+}
+
+/* ---------- letras ---------- */
+
+@utility titulo {
+  font-family: var(--font-titulo);
+  font-weight: 850;
+  font-stretch: 72%;
+  letter-spacing: -0.005em;
+  line-height: 0.98;
+}
+@utility titulo-largo {
+  font-family: var(--font-titulo);
+  font-weight: 850;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+}
+@utility algarismos { font-variant-numeric: tabular-nums lining-nums; }
+@utility margens { padding-inline: var(--margem); }
+@utility cantos-suaves { corner-shape: squircle; }
+
+/* ---------- campos ---------- */
+
+@layer components {
+  .campo {
+    display: block; width: 100%; min-height: 3.25rem; padding: 0.625rem 0.875rem;
+    background: var(--color-branco); color: var(--color-tinta);
+    border: 1.5px solid #8a97a8; border-radius: var(--radius-controlo);
+    font-size: 1.0625rem; line-height: 1.4;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .campo::placeholder { color: #5f6d81; opacity: 1; }
+  .campo:hover { border-color: var(--color-tinta); }
+  .campo:focus-visible { outline: none; border-color: var(--color-tinta); box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-tinta) 22%, transparent); }
+  .campo[aria-invalid="true"] { border-color: var(--color-vermelho); background: #fff8f8; }
+  .campo:disabled { background: var(--color-bancada); color: var(--color-tinta-2); border-color: var(--color-linha); }
+  select.campo {
+    appearance: none; padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='none' stroke='%230f223d' stroke-width='2.25' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 0.75rem center;
+  }
+
+  /* ---------- botões ---------- */
+  .botao {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+    min-height: 3.25rem; padding: 0.625rem 1.375rem; border-radius: var(--radius-controlo);
+    font-size: 1.0625rem; font-weight: 650; line-height: 1.2; text-align: center;
+    transition: transform 0.35s var(--ease-mola), background-color 0.15s, color 0.15s, box-shadow 0.15s;
+    user-select: none;
+  }
+  .botao:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .botao[aria-disabled="true"], .botao:disabled { opacity: 0.45; transform: none; }
+  .botao-vermelho { background: var(--color-vermelho); color: #fff; }
+  .botao-vermelho:hover { background: var(--color-vermelho-2); }
+  .botao-tinta { background: var(--color-tinta); color: #fff; }
+  .botao-tinta:hover { background: #1b3459; }
+  .botao-branco { background: #fff; color: var(--color-tinta); }
+  .botao-branco:hover { background: var(--color-bancada); }
+  .botao-contorno { box-shadow: inset 0 0 0 1.5px var(--color-tinta); color: var(--color-tinta); }
+  .botao-contorno:hover { background: var(--color-tinta); color: #fff; }
+  .botao-whatsapp { background: var(--color-whatsapp); color: var(--color-tinta); }
+  .botao-whatsapp:hover { background: #1fc25c; }
+
+  .ligacao { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  .ligacao:hover { text-decoration-thickness: 3px; }
+
+  /* O dente da engrenagem marca sempre "está aqui". */
+  .dente {
+    width: 2.25rem; height: 0.375rem; background: var(--color-vermelho);
+    clip-path: polygon(0 0, 100% 0, 94% 45%, 86% 100%, 14% 100%, 6% 45%);
+  }
+
+  /* ---------- engrenagem ---------- */
+  .engrenagem { display: block; overflow: visible; }
+  .engrenagem__roda { transform: rotate(calc(var(--volta, 0) * 1deg)); transition: transform 0.8s var(--ease-mola); }
+  .engrenagem__dente { opacity: 0; transform: scale(1.35); transition: transform 0.7s var(--ease-mola-viva), opacity 0.12s; }
+  .engrenagem__dente[data-no-sitio="true"] { opacity: 1; transform: none; }
+  .engrenagem--gira .engrenagem__roda { animation: girar 1.6s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  /* ---------- peças ---------- */
+  .peca { display: block; }
+  .peca img { width: 100%; height: 100%; object-fit: contain; }
+}
+
+/* ---------- transições entre páginas ---------- */
+
+::view-transition { pointer-events: none; }
+::view-transition-group(*) { animation-duration: 0.5s; animation-timing-function: var(--ease-mola); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.18s; }
+::view-transition-group(topo), ::view-transition-group(barra) { z-index: 100; animation: none; }
+::view-transition-old(topo), ::view-transition-old(barra) { display: none; }
+::view-transition-new(topo), ::view-transition-new(barra) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
+/* O aviso sobe da barra, de onde saiu o gesto. */
+.aviso { animation: aviso-entra 0.55s var(--ease-mola) backwards; }
+@keyframes aviso-entra { from { transform: translateY(calc(100% + var(--barra) + 1rem)); } }
+
+/* ---------- diálogos ---------- */
+dialog { color: inherit; margin: auto; }
+dialog::backdrop { background: rgb(15 34 61 / 0.55); }
+dialog[open]::backdrop { animation: escurece 0.25s ease-out; }
+@keyframes escurece { from { opacity: 0; } }
+.dialogo-topo { margin: 0; min-height: 100%; }
+.dialogo-topo[open] > div { animation: desce 0.5s var(--ease-mola); }
+@keyframes desce { from { transform: translateY(-100%); } }
+
+/* ---------- pequenos gestos ---------- */
+.conta { animation: conta 0.4s var(--ease-mola); }
+@keyframes conta { from { transform: translateY(70%); opacity: 0.2; } }
+.cresce { animation: cresce 0.45s var(--ease-mola); transform-origin: right center; }
+@keyframes cresce { from { transform: scaleX(0.35); } }
+@media (hover: hover) {
+  .cartao__imagem { transition: transform 0.7s var(--ease-mola); }
+  .cartao:hover .cartao__imagem { transform: scale(1.05); }
+}
+
+/* Fila que desliza com o dedo, de margem a margem. */
+.deslizar { margin-inline: calc(var(--margem) * -1); padding-inline: var(--margem); overflow-x: auto; scroll-padding-inline: var(--margem); overscroll-behavior-x: contain; scrollbar-width: none; padding-block: 3px; }
+.deslizar::-webkit-scrollbar { display: none; }
+@media (min-width: 64rem) { aside .deslizar { margin-inline: 0; padding-inline: 0; overflow: visible; } }
+
+/* Painel que abre com a altura do que tem dentro. */
+.abre { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-mola); }
+.abre > div { overflow: hidden; min-height: 0; margin-inline: -0.25rem; padding-inline: 0.25rem; }
+.abre[data-aberto="true"] { grid-template-rows: 1fr; }
+
+/* Espaço reservado enquanto a página lê o que está guardado no telemóvel. */
+.espera { background: linear-gradient(100deg, var(--color-bancada) 35%, #f0f3f6 50%, var(--color-bancada) 65%) 0 0 / 220% 100%; animation: espera 1.3s ease-in-out infinite; }
+@keyframes espera { from { background-position: 120% 0; } to { background-position: -60% 0; } }
+
+/* Gaveta da administração: ecrã inteiro no telemóvel, à direita no computador. */
+.gaveta { margin: 0 0 0 auto; width: min(42rem, 100%); max-width: none; height: 100dvh; max-height: none; }
+.gaveta[open] { animation: gaveta 0.5s var(--ease-mola); }
+@keyframes gaveta { from { transform: translateX(100%); } }
+
+/* Sem fotografia: texto onde cabe, só o ícone nas miniaturas. */
+.sem-imagem { container-type: inline-size; }
+.sem-imagem > svg { display: none; }
+@container (max-width: 8rem) {
+  .sem-imagem > svg { display: block; }
+  .sem-imagem > span { display: none; }
+}

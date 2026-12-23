@@ -1,0 +1,81 @@
+{
+  "versao": 1,
+  "nome": "Capita Peças Comercial",
+  "actividade": "Compra e venda de motores, peças e acessórios de veículos automóveis",
+  "lema": "Damos vida à sua viatura",
+  "consultadoEm": "2026-12-23",
+  "indicativo": "244",
+  "telefones": [
+    {
+      "numero": "939 129 152",
+      "whatsapp": true
+    },
+    {
+      "numero": "954 409 979",
+      "whatsapp": false
+    }
+  ],
+  "morada": {
+    "linhas": [
+      "Golfe 1, Rua 17 de Setembro",
+      "Avó Kumbi, Luanda"
+    ],
+    "referencia": "Por trás da cabeça do Agostinho Neto",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=-8.86771%2C13.2646"
+  },
+  "horario": [
+    {
+      "dias": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "abre": "08:00",
+      "fecha": "16:00"
+    },
+    {
+      "dias": [
+        6
+      ],
+      "abre": "08:00",
+      "fecha": "15:00"
+    }
+  ],
+  "redes": [
+    {
+      "nome": "Facebook",
+      "etiqueta": "Capita Peças Comercial",
+      "url": "https://www.facebook.com/capitacomercial/"
+    },
+    {
+      "nome": "TikTok",
+      "etiqueta": "@capitapecas152",
+      "url": "https://www.tiktok.com/@capitapecas152"
+    }
+  ],
+  "servicos": [
+    {
+      "id": "orcamento",
+      "titulo": "Orçamento pelo WhatsApp",
+      "texto": "Escolha as peças aqui e o pedido segue já escrito para o 939 129 152.",
+      "estado": "anunciado",
+      "publicadoEm": "2026-11-19"
+    },
+    {
+      "id": "entrega",
+      "titulo": "Entrega ao domicílio",
+      "texto": "A loja anuncia entregas. A zona, o prazo e o custo combinam-se com o vendedor.",
+      "estado": "anunciado",
+      "publicadoEm": "2026-12-23"
+    },
+    {
+      "id": "metade",
+      "titulo": "Pague metade, receba em casa",
+      "texto": "A Capita anunciou para breve o pagamento de 50% e a entrega das peças em casa. As condições ainda não são públicas.",
+      "estado": "brevemente",
+      "publicadoEm": "2026-11-05"
+    }
+  ]
+}

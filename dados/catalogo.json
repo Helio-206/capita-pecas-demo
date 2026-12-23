@@ -1,0 +1,1559 @@
+{
+  "versao": 1,
+  "categorias": [
+    {
+      "id": "motores",
+      "nome": "Motores completos",
+      "grupo": "motores",
+      "resumo": "A gasolina e a gasóleo",
+      "imagem": "motor_gasolina",
+      "tipos": [
+        {
+          "id": "motor-completo",
+          "nome": "Motor completo"
+        }
+      ]
+    },
+    {
+      "id": "motor-por-dentro",
+      "nome": "Motor por dentro",
+      "grupo": "motores",
+      "resumo": "Da cabeça à cambota",
+      "imagem": "pistao_biela",
+      "tipos": [
+        {
+          "id": "cabeca",
+          "nome": "Cabeça, juntas e válvulas"
+        },
+        {
+          "id": "pistoes",
+          "nome": "Pistões e segmentos"
+        },
+        {
+          "id": "cambota",
+          "nome": "Cambota e casquilhos"
+        },
+        {
+          "id": "bloco",
+          "nome": "Bloco e cárter"
+        }
+      ]
+    },
+    {
+      "id": "distribuicao",
+      "nome": "Distribuição",
+      "grupo": "motores",
+      "resumo": "Correia, tensores e comando",
+      "imagem": "kit_distribuicao",
+      "tipos": [
+        {
+          "id": "correia",
+          "nome": "Correia e tensores"
+        },
+        {
+          "id": "comando",
+          "nome": "Comando variável"
+        }
+      ]
+    },
+    {
+      "id": "filtros-combustivel",
+      "nome": "Filtros e combustível",
+      "grupo": "pecas",
+      "resumo": "Óleo, ar, bomba e admissão",
+      "imagem": "filtro_oleo",
+      "tipos": [
+        {
+          "id": "filtros",
+          "nome": "Filtros"
+        },
+        {
+          "id": "bombas-combustivel",
+          "nome": "Bombas de combustível"
+        },
+        {
+          "id": "admissao",
+          "nome": "Admissão"
+        }
+      ]
+    },
+    {
+      "id": "travoes",
+      "nome": "Travões",
+      "grupo": "pecas",
+      "resumo": "Pastilhas, discos e pinças",
+      "imagem": "disco",
+      "tipos": [
+        {
+          "id": "pastilhas",
+          "nome": "Pastilhas"
+        },
+        {
+          "id": "discos",
+          "nome": "Discos"
+        },
+        {
+          "id": "pincas",
+          "nome": "Pinças"
+        }
+      ]
+    },
+    {
+      "id": "suspensao-direccao",
+      "nome": "Suspensão e direcção",
+      "grupo": "pecas",
+      "resumo": "Amortecedores, braços e terminais",
+      "imagem": "amortecedor",
+      "tipos": [
+        {
+          "id": "amortecedores",
+          "nome": "Amortecedores"
+        },
+        {
+          "id": "bracos",
+          "nome": "Braços de suspensão"
+        },
+        {
+          "id": "direccao",
+          "nome": "Terminais de direcção"
+        },
+        {
+          "id": "rolamentos",
+          "nome": "Rolamentos de roda"
+        }
+      ]
+    },
+    {
+      "id": "transmissao",
+      "nome": "Transmissão",
+      "grupo": "pecas",
+      "resumo": "Embraiagem, volante e semi-eixos",
+      "imagem": "kit_embraiagem",
+      "tipos": [
+        {
+          "id": "embraiagem",
+          "nome": "Embraiagem e volante"
+        },
+        {
+          "id": "semi-eixos",
+          "nome": "Semi-eixos"
+        }
+      ]
+    },
+    {
+      "id": "electrico-ignicao",
+      "nome": "Eléctrico e ignição",
+      "grupo": "pecas",
+      "resumo": "Velas, arranque, carga e sensores",
+      "imagem": "alternador",
+      "tipos": [
+        {
+          "id": "ignicao",
+          "nome": "Velas e bobines"
+        },
+        {
+          "id": "arranque-carga",
+          "nome": "Arranque e carga"
+        },
+        {
+          "id": "sensores",
+          "nome": "Sensores"
+        }
+      ]
+    },
+    {
+      "id": "arrefecimento",
+      "nome": "Arrefecimento",
+      "grupo": "pecas",
+      "resumo": "Radiador, bomba e tubos de água",
+      "imagem": "radiador",
+      "tipos": [
+        {
+          "id": "radiadores",
+          "nome": "Radiadores"
+        },
+        {
+          "id": "bombas-agua",
+          "nome": "Bombas de água"
+        },
+        {
+          "id": "tubos",
+          "nome": "Tubos de água"
+        }
+      ]
+    },
+    {
+      "id": "acessorios",
+      "nome": "Acessórios",
+      "grupo": "acessorios",
+      "resumo": "Jantes, escovas e lâmpadas",
+      "imagem": "jante",
+      "tipos": [
+        {
+          "id": "jantes",
+          "nome": "Jantes"
+        },
+        {
+          "id": "limpa-vidros",
+          "nome": "Limpa-vidros"
+        },
+        {
+          "id": "iluminacao",
+          "nome": "Iluminação"
+        }
+      ]
+    }
+  ],
+  "produtos": [
+    {
+      "id": "motor-gasolina",
+      "referencia": "DEMO-MOT-01",
+      "nome": "Motor a gasolina completo",
+      "categoria": "motores",
+      "tipo": "motor-completo",
+      "resumo": "Quatro cilindros, já montado.",
+      "descricao": "Quando reparar o motor fica mais caro do que trocá-lo, um motor completo costuma ser o caminho mais curto para voltar à estrada. O código do motor tem de bater certo com o da viatura.",
+      "sinais": [
+        "Consumo de óleo que não pára de aumentar",
+        "Fumo azul ou branco constante no escape",
+        "Batidas fortes ou falta de compressão"
+      ],
+      "confirmar": [
+        "Código do motor, gravado no bloco e no livrete",
+        "Cilindrada e combustível",
+        "Se traz alternador, motor de arranque e colectores",
+        "Estado: novo, recondicionado ou usado"
+      ],
+      "sinonimos": [
+        "motor",
+        "motor de carro"
+      ],
+      "imagens": [
+        "motor_gasolina",
+        "motor_gasolina-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "motor-gasoleo",
+      "referencia": "DEMO-MOT-02",
+      "nome": "Motor a gasóleo completo",
+      "categoria": "motores",
+      "tipo": "motor-completo",
+      "resumo": "Bloco, cabeça e peças móveis já montados.",
+      "descricao": "Um motor a gasóleo completo evita desmontar e rectificar peça a peça. A troca pede a confirmação do código do motor e do tipo de injecção.",
+      "sinais": [
+        "Perda de força em subida ou com carga",
+        "Fumo preto ou azul constante",
+        "Dificuldade em pegar, mesmo com a bateria boa"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Com turbo ou sem turbo",
+        "Tipo de injecção: bomba ou common rail",
+        "Se traz os periféricos montados"
+      ],
+      "sinonimos": [
+        "motor diesel",
+        "motor"
+      ],
+      "imagens": [
+        "motor_diesel",
+        "motor_diesel-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "cabeca-motor",
+      "referencia": "DEMO-INT-01",
+      "nome": "Cabeça do motor",
+      "categoria": "motor-por-dentro",
+      "tipo": "cabeca",
+      "resumo": "Fecha os cilindros por cima e aloja as válvulas.",
+      "descricao": "É a peça que fecha os cilindros por cima e onde trabalham as válvulas e as árvores de cames. Se empenar com o calor, o motor perde compressão e pode misturar água com óleo.",
+      "sinais": [
+        "Água no óleo ou óleo na água do radiador",
+        "Sobreaquecimento repetido",
+        "Perda de compressão"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Número de válvulas: 8, 12 ou 16",
+        "Se vem nua ou com as válvulas montadas"
+      ],
+      "sinonimos": [
+        "culassa",
+        "cabeçote"
+      ],
+      "imagens": [
+        "cabeca_motor",
+        "cabeca_motor-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "junta-cabeca",
+      "referencia": "DEMO-INT-02",
+      "nome": "Junta da cabeça",
+      "categoria": "motor-por-dentro",
+      "tipo": "cabeca",
+      "resumo": "Veda a união entre o bloco e a cabeça.",
+      "descricao": "Fica entre o bloco e a cabeça para que a compressão, o óleo e a água não se misturem. É uma peça simples que obriga a muita mão-de-obra, por isso convém acertar à primeira.",
+      "sinais": [
+        "Fumo branco no escape com o motor quente",
+        "Nível da água a baixar sem fuga à vista",
+        "Óleo com aspecto de leite"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Espessura ou marcas da junta antiga",
+        "Se os parafusos da cabeça também têm de ser novos"
+      ],
+      "sinonimos": [
+        "junta da culassa",
+        "junta do cabeçote"
+      ],
+      "imagens": [
+        "junta_cabeca",
+        "junta_cabeca-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "valvulas",
+      "referencia": "DEMO-INT-03",
+      "nome": "Válvulas de admissão e escape",
+      "categoria": "motor-por-dentro",
+      "tipo": "cabeca",
+      "resumo": "Abrem e fecham a passagem dos gases.",
+      "descricao": "Deixam entrar a mistura e sair os gases em cada cilindro. Uma válvula queimada ou torta deixa esse cilindro sem força.",
+      "sinais": [
+        "Motor a falhar num cilindro",
+        "Estalos no colector ou no escape",
+        "Correia de distribuição partida com o motor a trabalhar"
+      ],
+      "confirmar": [
+        "Admissão ou escape",
+        "Diâmetro da cabeça e comprimento da haste",
+        "Quantidade para o jogo completo"
+      ],
+      "sinonimos": [
+        "válvula"
+      ],
+      "imagens": [
+        "valvulas",
+        "valvulas-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "tampa-valvulas",
+      "referencia": "DEMO-INT-04",
+      "nome": "Tampa das válvulas",
+      "categoria": "motor-por-dentro",
+      "tipo": "cabeca",
+      "resumo": "Mantém o óleo dentro da cabeça do motor.",
+      "descricao": "Cobre as árvores de cames e impede que o óleo saia pela parte de cima do motor. A junta deve ser trocada sempre que a tampa se tira.",
+      "sinais": [
+        "Óleo a escorrer pela parte de cima do motor",
+        "Cheiro a óleo queimado",
+        "Óleo nos poços das velas"
+      ],
+      "confirmar": [
+        "Se traz a junta nova",
+        "Posição do bocal do óleo",
+        "Furos para as bobines"
+      ],
+      "sinonimos": [
+        "tampa do motor",
+        "tampa da cabeça"
+      ],
+      "imagens": [
+        "tampa_valvulas"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "pistao-biela",
+      "referencia": "DEMO-INT-05",
+      "nome": "Pistão com biela",
+      "categoria": "motor-por-dentro",
+      "tipo": "pistoes",
+      "resumo": "Passa a força da explosão à cambota.",
+      "descricao": "O pistão recebe a força da explosão e a biela entrega-a à cambota. A medida certa depende do cilindro, que deve ser medido antes da compra.",
+      "sinais": [
+        "Fumo azul e consumo de óleo",
+        "Batida metálica que acompanha a rotação",
+        "Falta de compressão"
+      ],
+      "confirmar": [
+        "Medida: standard, 0,25 ou 0,50",
+        "Diâmetro do cilindro já medido",
+        "Se traz segmentos, cavilha e travas"
+      ],
+      "sinonimos": [
+        "êmbolo",
+        "pistões",
+        "biela",
+        "cavilha"
+      ],
+      "imagens": [
+        "pistao_biela",
+        "pistao_biela-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "segmentos",
+      "referencia": "DEMO-INT-06",
+      "nome": "Jogo de segmentos",
+      "categoria": "motor-por-dentro",
+      "tipo": "pistoes",
+      "resumo": "Seguram a compressão e raspam o óleo.",
+      "descricao": "São os anéis que vedam o pistão no cilindro. Quando se gastam, o óleo passa para a câmara e o motor perde força.",
+      "sinais": [
+        "Fumo azul ao acelerar",
+        "Óleo a baixar entre revisões",
+        "Motor com pouca força"
+      ],
+      "confirmar": [
+        "Medida: standard ou sobremedida",
+        "Espessura dos três segmentos",
+        "Número de cilindros do jogo"
+      ],
+      "sinonimos": [
+        "anéis",
+        "anéis de pistão",
+        "aros"
+      ],
+      "imagens": [
+        "segmentos",
+        "segmentos-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "cambota",
+      "referencia": "DEMO-INT-07",
+      "nome": "Cambota",
+      "categoria": "motor-por-dentro",
+      "tipo": "cambota",
+      "resumo": "O veio principal do motor.",
+      "descricao": "Transforma o sobe e desce dos pistões em rotação. Se for rectificada, os casquilhos têm de ir na mesma medida.",
+      "sinais": [
+        "Batida grave no fundo do motor",
+        "Pressão de óleo baixa",
+        "Vibração que aumenta com a rotação"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Medida dos moentes: standard ou rectificada",
+        "Casquilhos na mesma medida"
+      ],
+      "sinonimos": [
+        "virabrequim",
+        "veio de manivelas"
+      ],
+      "imagens": [
+        "cambota",
+        "cambota-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "casquilhos",
+      "referencia": "DEMO-INT-08",
+      "nome": "Casquilhos de biela e de apoio",
+      "categoria": "motor-por-dentro",
+      "tipo": "cambota",
+      "resumo": "Onde a cambota e as bielas rodam.",
+      "descricao": "São meias-luas de metal onde a cambota e as bielas rodam sobre uma película de óleo. Trocam-se em jogo completo.",
+      "sinais": [
+        "Batida no fundo do motor com carga",
+        "Luz do óleo a acender ao ralenti",
+        "Limalha no óleo"
+      ],
+      "confirmar": [
+        "Biela, apoio ou jogo completo",
+        "Medida: standard, 0,25 ou 0,50",
+        "Largura do casquilho antigo"
+      ],
+      "sinonimos": [
+        "bronzes",
+        "bronzinas",
+        "meias-luas"
+      ],
+      "imagens": [
+        "casquilhos",
+        "casquilhos-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "bloco-motor",
+      "referencia": "DEMO-INT-09",
+      "nome": "Bloco do motor",
+      "categoria": "motor-por-dentro",
+      "tipo": "bloco",
+      "resumo": "A base onde assenta todo o motor.",
+      "descricao": "Aloja os cilindros, a cambota e as passagens de água e de óleo. Só se troca quando já não aceita rectificação.",
+      "sinais": [
+        "Fissura ou fuga de água pelo bloco",
+        "Cilindros riscados ou ovalizados",
+        "Roscas dos parafusos da cabeça moídas"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Diâmetro dos cilindros",
+        "Se vem rectificado"
+      ],
+      "sinonimos": [
+        "bloco"
+      ],
+      "imagens": [
+        "bloco_motor"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "carter",
+      "referencia": "DEMO-INT-10",
+      "nome": "Cárter do óleo",
+      "categoria": "motor-por-dentro",
+      "tipo": "bloco",
+      "resumo": "O reservatório de óleo por baixo do motor.",
+      "descricao": "Guarda o óleo por baixo do motor. É das primeiras peças a sofrer com pedras, lombas e buracos.",
+      "sinais": [
+        "Mancha de óleo por baixo da viatura",
+        "Amolgadela depois de uma pancada",
+        "Rosca do bujão moída"
+      ],
+      "confirmar": [
+        "Chapa ou alumínio",
+        "Posição do bujão e do sensor de nível",
+        "Se leva junta ou vedante líquido"
+      ],
+      "sinonimos": [
+        "depósito do óleo"
+      ],
+      "imagens": [
+        "carter"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "kit-distribuicao",
+      "referencia": "DEMO-DIS-01",
+      "nome": "Kit de correia de distribuição",
+      "categoria": "distribuicao",
+      "tipo": "correia",
+      "resumo": "Correia, tensor e rolamentos.",
+      "descricao": "Mantém a cambota e as árvores de cames no mesmo compasso. Troca-se em conjunto e no intervalo indicado pelo fabricante: uma correia partida pode estragar as válvulas.",
+      "sinais": [
+        "Chegou aos quilómetros ou aos anos indicados pelo fabricante",
+        "Correia gretada, brilhante ou com óleo",
+        "Ruído do lado da distribuição"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Número de dentes e largura da correia",
+        "Se inclui a bomba de água"
+      ],
+      "sinonimos": [
+        "correia dentada",
+        "correia de comando",
+        "tensor"
+      ],
+      "imagens": [
+        "kit_distribuicao",
+        "kit_distribuicao-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "correia-auxiliar",
+      "referencia": "DEMO-DIS-02",
+      "nome": "Correia do alternador",
+      "categoria": "distribuicao",
+      "tipo": "correia",
+      "resumo": "Faz girar o alternador e a bomba de água.",
+      "descricao": "Leva a força da cambota ao alternador e, em muitos motores, à bomba de água e ao ar condicionado. Se partir, a bateria deixa de carregar.",
+      "sinais": [
+        "Guincho ao ligar o motor ou ao acelerar",
+        "Correia gretada, desfiada ou com brilho",
+        "Luz da bateria acesa no painel"
+      ],
+      "confirmar": [
+        "Comprimento e número de canais gravados na correia",
+        "Código do motor",
+        "Se tem ar condicionado e direcção assistida"
+      ],
+      "sinonimos": [
+        "correia de acessórios",
+        "correia auxiliar",
+        "correia do ar condicionado",
+        "poly v"
+      ],
+      "imagens": [
+        "polia"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "valvula-solenoide",
+      "referencia": "DEMO-DIS-03",
+      "nome": "Válvula solenóide do comando variável",
+      "categoria": "distribuicao",
+      "tipo": "comando",
+      "resumo": "Controla o óleo que acerta as árvores de cames.",
+      "descricao": "Comanda a passagem do óleo que adianta ou atrasa as árvores de cames, conforme a rotação do motor.",
+      "sinais": [
+        "Luz do motor acesa",
+        "Ralenti irregular",
+        "Falta de resposta ao acelerar"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Lado da admissão ou do escape",
+        "Formato da ficha eléctrica"
+      ],
+      "sinonimos": [
+        "electroválvula",
+        "VVT",
+        "VVT-i",
+        "solenóide"
+      ],
+      "imagens": [
+        "valvula_solenoide",
+        "valvula_solenoide-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "filtro-oleo",
+      "referencia": "DEMO-FIL-01",
+      "nome": "Filtro de óleo",
+      "categoria": "filtros-combustivel",
+      "tipo": "filtros",
+      "resumo": "Troca-se em cada mudança de óleo.",
+      "descricao": "Retém as partículas que o óleo apanha dentro do motor. Troca-se sempre em conjunto com o óleo.",
+      "sinais": [
+        "Chegou a hora da mudança de óleo",
+        "Luz da pressão do óleo",
+        "Óleo muito escuro antes do tempo"
+      ],
+      "confirmar": [
+        "Enroscado ou de cartucho",
+        "Rosca e diâmetro da junta",
+        "Código do motor"
+      ],
+      "sinonimos": [
+        "filtro do óleo"
+      ],
+      "imagens": [
+        "filtro_oleo",
+        "filtro_oleo-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "filtro-ar",
+      "referencia": "DEMO-FIL-02",
+      "nome": "Filtro de ar",
+      "categoria": "filtros-combustivel",
+      "tipo": "filtros",
+      "resumo": "Segura a poeira antes de chegar ao motor.",
+      "descricao": "Deixa passar o ar e segura a poeira antes de ela chegar aos cilindros. Em estradas de terra suja-se muito mais depressa.",
+      "sinais": [
+        "Consumo a subir",
+        "Motor preso ao acelerar",
+        "Papel do filtro castanho ou entupido"
+      ],
+      "confirmar": [
+        "Comprimento, largura e altura",
+        "Formato: rectangular, redondo ou cónico",
+        "Cilindrada"
+      ],
+      "sinonimos": [
+        "filtro do ar"
+      ],
+      "imagens": [
+        "filtro_ar",
+        "filtro_ar-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "filtro-combustivel",
+      "referencia": "DEMO-FIL-03",
+      "nome": "Filtro de combustível",
+      "categoria": "filtros-combustivel",
+      "tipo": "filtros",
+      "resumo": "Limpa a gasolina ou o gasóleo.",
+      "descricao": "Retém a sujidade do combustível antes de ela chegar aos injectores.",
+      "sinais": [
+        "Motor a engasgar em subida",
+        "Dificuldade em pegar de manhã",
+        "Perda de força com o acelerador a fundo"
+      ],
+      "confirmar": [
+        "Gasolina ou gasóleo",
+        "Diâmetro dos tubos de entrada e saída",
+        "Se separa a água"
+      ],
+      "sinonimos": [
+        "filtro de gasolina",
+        "filtro de gasóleo"
+      ],
+      "imagens": [
+        "filtro_combustivel",
+        "filtro_combustivel-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "bomba-combustivel",
+      "referencia": "DEMO-FIL-04",
+      "nome": "Bomba de combustível",
+      "categoria": "filtros-combustivel",
+      "tipo": "bombas-combustivel",
+      "resumo": "Leva o combustível do depósito ao motor.",
+      "descricao": "Trabalha dentro do depósito e envia o combustível com a pressão certa para o motor.",
+      "sinais": [
+        "O motor roda mas não pega",
+        "Zumbido forte vindo do depósito",
+        "Falhas com o depósito quase vazio"
+      ],
+      "confirmar": [
+        "Só a bomba ou o conjunto com bóia",
+        "Pressão de trabalho",
+        "Formato da ficha eléctrica"
+      ],
+      "sinonimos": [
+        "bomba de gasolina",
+        "bomba de gasóleo",
+        "bóia"
+      ],
+      "imagens": [
+        "bomba_combustivel",
+        "bomba_combustivel-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "colector-admissao",
+      "referencia": "DEMO-FIL-05",
+      "nome": "Colector de admissão",
+      "categoria": "filtros-combustivel",
+      "tipo": "admissao",
+      "resumo": "Distribui o ar por cada cilindro.",
+      "descricao": "Reparte o ar por todos os cilindros. Uma fuga nesta peça desregula a mistura e o ralenti.",
+      "sinais": [
+        "Assobio com o motor ao ralenti",
+        "Ralenti instável",
+        "Consumo a subir sem razão aparente"
+      ],
+      "confirmar": [
+        "Plástico ou alumínio",
+        "Código do motor",
+        "Se leva juntas novas"
+      ],
+      "sinonimos": [
+        "colector"
+      ],
+      "imagens": [
+        "colector_admissao"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "pastilhas-travao",
+      "referencia": "DEMO-TRV-01",
+      "nome": "Pastilhas de travão",
+      "categoria": "travoes",
+      "tipo": "pastilhas",
+      "resumo": "Apertam o disco e param a viatura.",
+      "descricao": "São peças de desgaste: gastam-se aos poucos para o disco durar mais. Trocam-se aos pares, sempre nas duas rodas do mesmo eixo.",
+      "sinais": [
+        "Chiadeira ou raspar ao travar",
+        "Luz dos travões acesa",
+        "Pedal mais fundo do que o habitual"
+      ],
+      "confirmar": [
+        "Eixo da frente ou de trás",
+        "Medidas ou fotografia da pastilha antiga",
+        "Com ou sem sensor de desgaste"
+      ],
+      "sinonimos": [
+        "calços",
+        "calços de travão",
+        "freio"
+      ],
+      "imagens": [
+        "pastilhas",
+        "pastilhas-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "disco-travao",
+      "referencia": "DEMO-TRV-02",
+      "nome": "Disco de travão",
+      "categoria": "travoes",
+      "tipo": "discos",
+      "resumo": "Roda com a jante e é apertado pelas pastilhas.",
+      "descricao": "É a superfície que as pastilhas apertam para travar. Abaixo da espessura mínima aquece mais e trava pior.",
+      "sinais": [
+        "Volante a tremer ao travar",
+        "Sulcos fundos ou rebordo alto",
+        "Travões a aquecer nas descidas"
+      ],
+      "confirmar": [
+        "Diâmetro e espessura",
+        "Número de furos",
+        "Ventilado ou maciço"
+      ],
+      "sinonimos": [
+        "rotor",
+        "freio"
+      ],
+      "imagens": [
+        "disco",
+        "disco-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "pinca-travao",
+      "referencia": "DEMO-TRV-03",
+      "nome": "Pinça de travão",
+      "categoria": "travoes",
+      "tipo": "pincas",
+      "resumo": "Empurra as pastilhas contra o disco.",
+      "descricao": "Usa a pressão do óleo de travões para apertar as pastilhas. Quando prende, a roda aquece e a viatura puxa para um lado.",
+      "sinais": [
+        "Viatura a puxar para um lado ao travar",
+        "Roda muito quente depois de andar",
+        "Fuga de óleo de travões junto à roda"
+      ],
+      "confirmar": [
+        "Lado esquerdo ou direito",
+        "Frente ou trás",
+        "Diâmetro do êmbolo da pinça"
+      ],
+      "sinonimos": [
+        "caliper",
+        "freio"
+      ],
+      "imagens": [
+        "pinca",
+        "pinca-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "amortecedor",
+      "referencia": "DEMO-SUS-01",
+      "nome": "Amortecedor",
+      "categoria": "suspensao-direccao",
+      "tipo": "amortecedores",
+      "resumo": "Segura o balanço da mola.",
+      "descricao": "Trava o balanço da mola para o pneu não perder o chão. Sofre muito em picadas e em ruas com buracos.",
+      "sinais": [
+        "Viatura a baloiçar depois de uma lomba",
+        "Óleo a escorrer pelo corpo do amortecedor",
+        "Pneus gastos às manchas"
+      ],
+      "confirmar": [
+        "Frente ou trás, esquerdo ou direito",
+        "Com mola ou só o amortecedor",
+        "A gás ou a óleo"
+      ],
+      "sinonimos": [
+        "suspensão",
+        "mola"
+      ],
+      "imagens": [
+        "amortecedor",
+        "amortecedor-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "braco-suspensao",
+      "referencia": "DEMO-SUS-02",
+      "nome": "Braço de suspensão",
+      "categoria": "suspensao-direccao",
+      "tipo": "bracos",
+      "resumo": "Liga a roda ao chassi.",
+      "descricao": "Deixa a roda subir e descer sem sair do sítio. Costuma gastar-se primeiro na rótula e nos casquilhos de borracha.",
+      "sinais": [
+        "Pancada seca ao passar em buracos",
+        "Direcção a fugir para um lado",
+        "Pneu gasto por dentro ou por fora"
+      ],
+      "confirmar": [
+        "Lado esquerdo ou direito",
+        "Braço de cima ou de baixo",
+        "Se traz a rótula e os casquilhos montados"
+      ],
+      "sinonimos": [
+        "bandeja",
+        "triângulo",
+        "braço oscilante",
+        "rótula"
+      ],
+      "imagens": [
+        "braco_suspensao",
+        "braco_suspensao-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "terminal-direccao",
+      "referencia": "DEMO-SUS-03",
+      "nome": "Terminal de direcção",
+      "categoria": "suspensao-direccao",
+      "tipo": "direccao",
+      "resumo": "Leva o movimento da direcção até à roda.",
+      "descricao": "É a rótula na ponta da barra de direcção. Depois de a trocar, é preciso alinhar a direcção.",
+      "sinais": [
+        "Folga no volante",
+        "Estalido ao virar",
+        "Pneus da frente gastos de um só lado"
+      ],
+      "confirmar": [
+        "Lado esquerdo ou direito",
+        "Tipo de rosca e diâmetro",
+        "Comprimento da peça antiga"
+      ],
+      "sinonimos": [
+        "ponteira de direcção",
+        "rótula de direcção",
+        "tirante"
+      ],
+      "imagens": [
+        "terminal_direccao",
+        "terminal_direccao-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "rolamento-roda",
+      "referencia": "DEMO-SUS-04",
+      "nome": "Rolamento de roda",
+      "categoria": "suspensao-direccao",
+      "tipo": "rolamentos",
+      "resumo": "Deixa a roda girar sem folga.",
+      "descricao": "Aguenta o peso da viatura e deixa a roda girar sem folga nem atrito.",
+      "sinais": [
+        "Zumbido que aumenta com a velocidade",
+        "Folga na roda com a viatura no macaco",
+        "Luz do ABS acesa"
+      ],
+      "confirmar": [
+        "Frente ou trás",
+        "Só o rolamento ou com o cubo",
+        "Com ou sem anel magnético do ABS"
+      ],
+      "sinonimos": [
+        "cubo",
+        "rolamentos"
+      ],
+      "imagens": [
+        "rolamento_roda",
+        "rolamento_roda-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "kit-embraiagem",
+      "referencia": "DEMO-TRA-01",
+      "nome": "Kit de embraiagem",
+      "categoria": "transmissao",
+      "tipo": "embraiagem",
+      "resumo": "Disco, prensa e rolamento de encosto.",
+      "descricao": "Liga e desliga o motor da caixa de velocidades. As três peças trocam-se juntas, porque a mão-de-obra é a mesma.",
+      "sinais": [
+        "A rotação sobe e a viatura não acompanha",
+        "Pedal duro ou muito alto",
+        "Mudanças a arranhar"
+      ],
+      "confirmar": [
+        "Diâmetro do disco e número de estrias",
+        "Código do motor e da caixa",
+        "Se o volante do motor também precisa de ser trocado"
+      ],
+      "sinonimos": [
+        "disco de embraiagem",
+        "prensa",
+        "rolamento de encosto"
+      ],
+      "imagens": [
+        "kit_embraiagem",
+        "kit_embraiagem-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "volante-motor",
+      "referencia": "DEMO-TRA-02",
+      "nome": "Volante do motor",
+      "categoria": "transmissao",
+      "tipo": "embraiagem",
+      "resumo": "Suaviza a rotação e recebe a embraiagem.",
+      "descricao": "É o disco pesado na ponta da cambota. Suaviza a rotação do motor e é nele que a embraiagem encosta.",
+      "sinais": [
+        "Estalos ao ligar ou desligar o motor",
+        "Vibração no pedal da embraiagem",
+        "Cremalheira com dentes gastos"
+      ],
+      "confirmar": [
+        "Simples ou bimassa",
+        "Número de dentes da cremalheira",
+        "Código do motor"
+      ],
+      "sinonimos": [
+        "volante bimassa"
+      ],
+      "imagens": [
+        "volante_motor"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "semi-eixo",
+      "referencia": "DEMO-TRA-03",
+      "nome": "Semi-eixo",
+      "categoria": "transmissao",
+      "tipo": "semi-eixos",
+      "resumo": "Leva a força da caixa até à roda.",
+      "descricao": "Transmite a força mesmo com a direcção virada. Quando o fole rasga, a massa sai e a junta gasta-se depressa.",
+      "sinais": [
+        "Estalos a virar com aceleração",
+        "Massa espalhada por dentro da jante",
+        "Vibração ao acelerar"
+      ],
+      "confirmar": [
+        "Lado esquerdo ou direito",
+        "Número de estrias dos dois lados",
+        "Com ou sem anel de ABS"
+      ],
+      "sinonimos": [
+        "junta homocinética",
+        "homocinética",
+        "transmissão",
+        "fole"
+      ],
+      "imagens": [
+        "semi_eixo",
+        "semi_eixo-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "velas-ignicao",
+      "referencia": "DEMO-ELE-01",
+      "nome": "Velas de ignição",
+      "categoria": "electrico-ignicao",
+      "tipo": "ignicao",
+      "resumo": "Fazem a faísca em cada cilindro.",
+      "descricao": "Fazem a faísca que acende a mistura em cada cilindro. Uma vela gasta obriga o motor a gastar mais para fazer o mesmo.",
+      "sinais": [
+        "Motor a falhar ou a tremer ao ralenti",
+        "Dificuldade em pegar",
+        "Consumo de gasolina a subir"
+      ],
+      "confirmar": [
+        "Código gravado na vela antiga",
+        "Quantidade, normalmente uma por cilindro",
+        "Rosca e comprimento"
+      ],
+      "sinonimos": [
+        "vela"
+      ],
+      "imagens": [
+        "vela",
+        "vela-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "bobine-ignicao",
+      "referencia": "DEMO-ELE-02",
+      "nome": "Bobine de ignição",
+      "categoria": "electrico-ignicao",
+      "tipo": "ignicao",
+      "resumo": "Dá às velas a tensão de que precisam.",
+      "descricao": "Transforma os 12 volts da bateria na alta tensão que faz saltar a faísca na vela.",
+      "sinais": [
+        "Falha num só cilindro",
+        "Luz do motor a piscar",
+        "Motor fraco em dias de chuva"
+      ],
+      "confirmar": [
+        "Uma bobine por vela ou conjunto",
+        "Número de pinos da ficha",
+        "Código do motor"
+      ],
+      "sinonimos": [
+        "bobina"
+      ],
+      "imagens": [
+        "bobine_ignicao"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "motor-arranque",
+      "referencia": "DEMO-ELE-03",
+      "nome": "Motor de arranque",
+      "categoria": "electrico-ignicao",
+      "tipo": "arranque-carga",
+      "resumo": "Faz o motor rodar quando se dá à chave.",
+      "descricao": "Põe o motor a rodar até ele pegar sozinho. Antes de o trocar, vale a pena confirmar se a bateria está boa.",
+      "sinais": [
+        "Só um estalido ao dar à chave",
+        "Motor de arranque a girar em seco",
+        "Pega umas vezes e outras não"
+      ],
+      "confirmar": [
+        "Número de dentes do pinhão",
+        "12 ou 24 volts",
+        "Furos de fixação e lado de montagem"
+      ],
+      "sinonimos": [
+        "arranque"
+      ],
+      "imagens": [
+        "motor_arranque",
+        "motor_arranque-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "alternador",
+      "referencia": "DEMO-ELE-04",
+      "nome": "Alternador",
+      "categoria": "electrico-ignicao",
+      "tipo": "arranque-carga",
+      "resumo": "Carrega a bateria com o motor a trabalhar.",
+      "descricao": "Carrega a bateria e alimenta tudo o que é eléctrico enquanto o motor trabalha.",
+      "sinais": [
+        "Luz da bateria acesa em andamento",
+        "Faróis que enfraquecem ao ralenti",
+        "Bateria nova que descarrega"
+      ],
+      "confirmar": [
+        "Amperagem",
+        "Número de canais da polia",
+        "Formato da ficha e dos apoios"
+      ],
+      "sinonimos": [
+        "dínamo"
+      ],
+      "imagens": [
+        "alternador",
+        "alternador-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "bateria",
+      "referencia": "DEMO-ELE-05",
+      "nome": "Bateria",
+      "categoria": "electrico-ignicao",
+      "tipo": "arranque-carga",
+      "resumo": "Guarda a energia para o arranque.",
+      "descricao": "Dá a energia para o arranque e alimenta a electrónica com o motor parado. O calor encurta-lhe a vida.",
+      "sinais": [
+        "Arranque lento, sobretudo de manhã",
+        "Luzes que baixam ao dar à chave",
+        "Bornes com pó branco ou verde"
+      ],
+      "confirmar": [
+        "Amperes-hora e corrente de arranque",
+        "Lado do pólo positivo",
+        "Medidas da caixa"
+      ],
+      "sinonimos": [
+        "acumulador"
+      ],
+      "imagens": [
+        "bateria",
+        "bateria-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "sensor-temperatura",
+      "referencia": "DEMO-ELE-06",
+      "nome": "Sensor de temperatura",
+      "categoria": "electrico-ignicao",
+      "tipo": "sensores",
+      "resumo": "Diz a que temperatura está a água do motor.",
+      "descricao": "Informa a centralina e o painel sobre a temperatura da água. Com uma leitura errada, a ventoinha e a mistura também erram.",
+      "sinais": [
+        "Ponteiro da temperatura parado ou aos saltos",
+        "Ventoinha sempre ligada, ou que nunca liga",
+        "Consumo alto com o motor já quente"
+      ],
+      "confirmar": [
+        "Número de pinos da ficha",
+        "Rosca do sensor",
+        "Se é para o painel, para a centralina ou para os dois"
+      ],
+      "sinonimos": [
+        "sonda de temperatura",
+        "bolbo"
+      ],
+      "imagens": [
+        "sensor_temperatura",
+        "sensor_temperatura-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "radiador",
+      "referencia": "DEMO-ARR-01",
+      "nome": "Radiador",
+      "categoria": "arrefecimento",
+      "tipo": "radiadores",
+      "resumo": "Arrefece a água que vem do motor.",
+      "descricao": "Baixa a temperatura da água que vem do motor. Com calor e trânsito parado, é ele que evita o sobreaquecimento.",
+      "sinais": [
+        "Ponteiro da temperatura a subir no trânsito",
+        "Água com cor no chão, por baixo da frente",
+        "Alhetas tapadas, moles ou corroídas"
+      ],
+      "confirmar": [
+        "Caixa manual ou automática",
+        "Altura e largura do miolo",
+        "Com ou sem ar condicionado"
+      ],
+      "sinonimos": [
+        "radiador de água"
+      ],
+      "imagens": [
+        "radiador",
+        "radiador-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "anunciado",
+      "viaturas": [],
+      "destaque": true
+    },
+    {
+      "id": "bomba-agua",
+      "referencia": "DEMO-ARR-02",
+      "nome": "Bomba de água",
+      "categoria": "arrefecimento",
+      "tipo": "bombas-agua",
+      "resumo": "Faz circular a água entre o motor e o radiador.",
+      "descricao": "Mantém a água a circular entre o motor e o radiador. Em muitos motores troca-se com a correia de distribuição.",
+      "sinais": [
+        "Fuga de água do lado da correia",
+        "Chiadeira ou folga na polia",
+        "Sobreaquecimento"
+      ],
+      "confirmar": [
+        "Código do motor",
+        "Número de furos e formato da junta",
+        "Com ou sem polia"
+      ],
+      "sinonimos": [
+        "bomba da água"
+      ],
+      "imagens": [
+        "bomba_agua",
+        "bomba_agua-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "tubo-agua-celerio",
+      "referencia": "DEMO-ARR-03",
+      "nome": "Tubo de água para Suzuki Celerio",
+      "categoria": "arrefecimento",
+      "tipo": "tubos",
+      "resumo": "Artigo publicado pela própria Capita.",
+      "descricao": "A Capita publicou este artigo nas redes sociais a 13 de Novembro de 2026, com este preço. É o único preço real nesta demonstração.",
+      "sinais": [
+        "Água a pingar depois de estacionar",
+        "Tubo inchado, mole ou gretado",
+        "Temperatura a subir sem razão aparente"
+      ],
+      "confirmar": [
+        "Se o preço publicado ainda está em vigor",
+        "Ano e motor do Celerio",
+        "Posição do tubo no motor"
+      ],
+      "sinonimos": [
+        "mangueira",
+        "mangueira de água",
+        "tubo do radiador"
+      ],
+      "imagens": [
+        "tubo_agua",
+        "tubo_agua-2"
+      ],
+      "preco": 70000,
+      "precoPublicadoEm": "2026-11-13",
+      "origem": "publicado",
+      "viaturas": [
+        {
+          "marca": "Suzuki",
+          "modelo": "Celerio"
+        }
+      ],
+      "destaque": false
+    },
+    {
+      "id": "jante",
+      "referencia": "DEMO-ACE-01",
+      "nome": "Jante de liga leve",
+      "categoria": "acessorios",
+      "tipo": "jantes",
+      "resumo": "A estrutura onde monta o pneu.",
+      "descricao": "É onde o pneu monta e veda. Uma jante empenada faz a viatura vibrar e o pneu perder ar.",
+      "sinais": [
+        "Vibração a certa velocidade",
+        "Pneu que perde ar sem furo",
+        "Rebordo amolgado depois de um buraco"
+      ],
+      "confirmar": [
+        "Diâmetro em polegadas e largura",
+        "Número de furos e distância entre eles",
+        "Profundidade de encaixe (ET)"
+      ],
+      "sinonimos": [
+        "jantes",
+        "roda",
+        "aro"
+      ],
+      "imagens": [
+        "jante",
+        "jante-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "escovas-limpa-vidros",
+      "referencia": "DEMO-ACE-02",
+      "nome": "Escovas limpa-vidros",
+      "categoria": "acessorios",
+      "tipo": "limpa-vidros",
+      "resumo": "Limpam o pára-brisas na chuva e no pó.",
+      "descricao": "O sol resseca a borracha muito antes de a chuva a gastar. Trocam-se aos pares.",
+      "sinais": [
+        "Riscos de água no vidro",
+        "Chiadeira ao passar",
+        "Borracha rasgada ou ressequida"
+      ],
+      "confirmar": [
+        "Comprimento de cada escova, que pode ser diferente",
+        "Tipo de encaixe no braço",
+        "Frente ou trás"
+      ],
+      "sinonimos": [
+        "limpa pára-brisas",
+        "palhetas"
+      ],
+      "imagens": [
+        "escovas",
+        "escovas-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    },
+    {
+      "id": "lampada-farol",
+      "referencia": "DEMO-ACE-03",
+      "nome": "Lâmpada de farol",
+      "categoria": "acessorios",
+      "tipo": "iluminacao",
+      "resumo": "Ilumina a estrada e faz com que o vejam.",
+      "descricao": "Perde força aos poucos antes de fundir. Trocar as duas ao mesmo tempo mantém a luz igual dos dois lados.",
+      "sinais": [
+        "Um farol apagado ou mais fraco",
+        "Luz amarelada",
+        "Vidro da lâmpada escuro por dentro"
+      ],
+      "confirmar": [
+        "Tipo gravado na base: H1, H4, H7 ou outro",
+        "12 ou 24 volts",
+        "Médios, máximos ou nevoeiro"
+      ],
+      "sinonimos": [
+        "luz",
+        "farol",
+        "lâmpadas"
+      ],
+      "imagens": [
+        "lampada",
+        "lampada-2"
+      ],
+      "preco": null,
+      "precoPublicadoEm": null,
+      "origem": "exemplo",
+      "viaturas": [],
+      "destaque": false
+    }
+  ]
+}
