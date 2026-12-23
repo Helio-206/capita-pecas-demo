@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
   devIndicators: false,
-  experimental: { inlineCss: true, agentUpgrade: false },
+  experimental: { inlineCss: process.env.CSS_INLINE === "1", agentUpgrade: false },
   turbopack: {
     root: __dirname,
     rules: { "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" } },

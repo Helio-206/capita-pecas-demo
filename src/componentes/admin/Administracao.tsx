@@ -71,7 +71,7 @@ export function Administracao() {
         <div className="mt-12 grid gap-6 rounded-painel bg-branco p-5 md:grid-cols-[1fr_auto] md:items-center md:p-8">
           <div>
             <h2 className="titulo text-[1.625rem]">Publicar para toda a gente</h2>
-            <p className="mt-2 max-w-[62ch]">Exporte o catálogo e ponha o ficheiro no lugar de <strong className="font-semibold">dados/catalogo.json</strong>. O site valida os dados e publica-se sozinho. Não há base de dados nem mensalidade de servidor.</p>
+            <p className="mt-2 max-w-[62ch]">Exporte o catálogo e ponha o ficheiro no lugar de <strong className="font-semibold">dados/catalogo.json</strong>. O site valida os dados e publica-se sozinho.</p>
           </div>
           <div className="flex flex-wrap gap-2.5">
             <button type="button" className="botao botao-tinta" onClick={() => descarregarJson("catalogo.json", catalogo)}><Icone nome="exportar" className="size-5" />Exportar catálogo</button>

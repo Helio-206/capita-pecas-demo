@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { z } from "zod";
+import * as z from "zod/mini";
 import catalogoBase from "#dados/catalogo.json";
 import lojaBase from "#dados/loja.json";
 import { encomendaVazia, esquemaEncomenda } from "@/dominio/encomenda";
@@ -12,7 +12,7 @@ import { criarArmazem, type Armazem } from "./armazem";
 const memoria = () => window.localStorage;
 const PREFIXO = "capita-demo:";
 
-const esquemaRascunho = z.object({ catalogo: esquemaCatalogo.nullable(), loja: esquemaLoja.nullable() });
+const esquemaRascunho = z.object({ catalogo: z.nullable(esquemaCatalogo), loja: z.nullable(esquemaLoja) });
 export type Rascunho = z.infer<typeof esquemaRascunho>;
 
 export const armazens = {

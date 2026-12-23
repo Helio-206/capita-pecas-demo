@@ -1,20 +1,21 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { formatarKwanzas } from "./preco";
 import { viaturaCompleta, type Viatura } from "./viatura";
 
 export const QUANTIDADE_MAXIMA = 99;
 
-const quantidade = z.number().int().min(1).max(QUANTIDADE_MAXIMA);
+const curto = (maximo: number) => z.string().check(z.maxLength(maximo));
+const quantidade = z.int().check(z.minimum(1), z.maximum(QUANTIDADE_MAXIMA));
 const esquemaLinha = z.discriminatedUnion("tipo", [
   z.object({ tipo: z.literal("produto"), chave: z.string(), produtoId: z.string(), quantidade }),
-  z.object({ tipo: z.literal("livre"), chave: z.string(), descricao: z.string().max(160), referencia: z.string().max(60), quantidade }),
+  z.object({ tipo: z.literal("livre"), chave: z.string(), descricao: curto(160), referencia: curto(60), quantidade }),
 ]);
 export const esquemaEncomenda = z.object({
-  linhas: z.array(esquemaLinha).max(60),
-  entrega: z.object({ modo: z.enum(["", "loja", "domicilio"]), zona: z.string().max(120) }),
-  nome: z.string().max(60),
-  notas: z.string().max(400),
-  codigo: z.string().max(20),
+  linhas: z.array(esquemaLinha).check(z.maxLength(60)),
+  entrega: z.object({ modo: z.enum(["", "loja", "domicilio"]), zona: curto(120) }),
+  nome: curto(60),
+  notas: curto(400),
+  codigo: curto(20),
 });
 export type Linha = z.infer<typeof esquemaLinha>;
 export type Encomenda = z.infer<typeof esquemaEncomenda>;

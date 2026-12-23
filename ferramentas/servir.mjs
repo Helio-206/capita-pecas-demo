@@ -1,10 +1,11 @@
-// Serve a pasta out/ como o GitHub Pages: caminho de base, barra no fim e 404.html.
+// Serve a pasta out/ como o GitHub Pages: caminho de base, barra no fim, 404.html e textos comprimidos.
 // npm run ver            → http://localhost:4173/
 // BASE_PATH=/loja npm run ver
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const raiz = fileURLToPath(new URL("../out", import.meta.url));
 const base = (process.env.BASE_PATH ?? "").replace(/\/$/, "");
@@ -15,8 +16,10 @@ createServer(async (pedido, resposta) => {
   const { pathname } = new URL(pedido.url ?? "/", "http://localhost");
   const enviar = async (ficheiro, estado) => {
     const corpo = await readFile(ficheiro);
-    resposta.writeHead(estado, { "content-type": tipos[extname(ficheiro)] ?? "application/octet-stream", "cache-control": pathname.includes("/_next/static/") ? "public, max-age=31536000, immutable" : "no-cache" });
-    resposta.end(corpo);
+    const tipo = tipos[extname(ficheiro)] ?? "application/octet-stream";
+    const comprimir = /text|json|svg/.test(tipo) && /gzip/.test(pedido.headers["accept-encoding"] ?? "");
+    resposta.writeHead(estado, { "content-type": tipo, "cache-control": pathname.includes("/_next/static/") ? "public, max-age=31536000, immutable" : "no-cache", ...(comprimir && { "content-encoding": "gzip", vary: "Accept-Encoding" }) });
+    resposta.end(comprimir ? gzipSync(corpo) : corpo);
   };
   const perdido = () => enviar(join(raiz, "404.html"), 404);
   try {

@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../componentes/inicio/palco.css";
 
 @theme {
   --color-*: initial;

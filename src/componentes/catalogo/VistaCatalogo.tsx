@@ -57,7 +57,7 @@ export function VistaCatalogo({ filtros, aoMudar }: { filtros: Filtros; aoMudar?
             <div className="relative">
               <Icone nome="procurar" className="pointer-events-none absolute top-1/2 left-3.5 size-5.5 -translate-y-1/2 text-tinta-2" />
               <input
-                id={`${id}-q`} type="search" className="campo pr-12 pl-11.5 [&::-webkit-search-cancel-button]:hidden" placeholder="Nome ou referência" maxLength={80} autoComplete="off" enterKeyHint="search"
+                id={`${id}-q`} name="q" type="search" className="campo pr-12 pl-11.5 [&::-webkit-search-cancel-button]:hidden" placeholder="Nome ou referência" maxLength={80} autoComplete="off" enterKeyHint="search"
                 value={filtros.q} readOnly={!aoMudar} onChange={(e) => aoMudar?.({ ...filtros, q: e.target.value }, "escrita")}
               />
               {filtros.q && (

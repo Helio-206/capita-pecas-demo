@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import viaturas from "#dados/viaturas.json";
+import { ficheiro } from "@/caminho";
 import { escreverFiltros, filtrosVazios, procurar } from "@/dominio/catalogo";
 import { textoPreco } from "@/dominio/preco";
 import { interpretarPesquisa, nomeViatura } from "@/dominio/viatura";
@@ -54,7 +55,7 @@ export function CampoPesquisa({ aoSair, focarAoAbrir = false, etiqueta = "Que pe
   };
 
   return (
-    <form role="search" onSubmit={submeter} className={`relative ${className}`} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAberto(false); }}>
+    <form role="search" action={ficheiro("/catalogo/")} onSubmit={submeter} className={`relative ${className}`} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setAberto(false); }}>
       <label htmlFor={`${id}-campo`} className="sr-only">{etiqueta}</label>
       <div className="flex rounded-controlo bg-branco shadow-[0_0_0_2px_var(--color-tinta),0_10px_28px_-14px_rgb(15_34_61/0.6)] focus-within:shadow-[0_0_0_3px_var(--color-tinta),0_10px_28px_-14px_rgb(15_34_61/0.6)]">
         <input

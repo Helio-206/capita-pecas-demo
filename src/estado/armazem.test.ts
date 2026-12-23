@@ -1,5 +1,5 @@
 import { describe, expect, test, vi } from "vitest";
-import { z } from "zod";
+import * as z from "zod/mini";
 import { criarArmazem } from "./armazem";
 
 const esquema = z.object({ n: z.number() });

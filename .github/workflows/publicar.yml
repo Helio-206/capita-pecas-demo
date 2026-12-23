@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pages: read
 
 concurrency:
   group: publicar
@@ -20,8 +21,6 @@ jobs:
     timeout-minutes: 15
     env:
       NEXT_TELEMETRY_DISABLED: "1"
-      BASE_PATH: /${{ github.event.repository.name }}
-      SITE_URL: https://${{ github.repository_owner }}.github.io
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -32,7 +31,13 @@ jobs:
       - run: npm run lint
       - run: npm run tipos
       - run: npm test
+      # O endereço vem das definições do GitHub Pages: se um dia houver domínio próprio, não é preciso mudar nada aqui.
+      - id: pages
+        uses: actions/configure-pages@v5
       - run: npm run build
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          SITE_URL: ${{ steps.pages.outputs.origin }}
       - name: Enviar o site para o ramo gh-pages
         working-directory: out
         run: |

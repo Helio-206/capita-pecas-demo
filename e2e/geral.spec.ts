@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import catalogo from "../dados/catalogo.json" with { type: "json" };
-import { expect, juntar, test } from "./apoio";
+import { expect, juntar, lerWhatsApp, test } from "./apoio";
 
 const PAGINAS = ["./", "catalogo/", "catalogo/travoes/", "pecas/alternador/", "pecas/tubo-agua-celerio/", "assistente/", "encomenda/", "administracao/", "sobre-a-demonstracao/"];
 
@@ -111,4 +111,48 @@ test("os alvos de toque têm tamanho para um dedo", async ({ page }, info) => {
     }).filter((t) => t.w < 44 || t.h < 44));
     expect(pequenos, caminho).toEqual([]);
   }
+});
+
+test.describe("antes de a página acabar de carregar", () => {
+  /** Segura o JavaScript, como numa rede lenta, até se chamar a função devolvida. */
+  async function semJavaScript(page: Page): Promise<() => void> {
+    let soltar = () => {};
+    const espera = new Promise<void>((r) => { soltar = r; });
+    await page.route("**/_next/static/chunks/*.js", async (rota) => { await espera; await rota.continue(); });
+    return soltar;
+  }
+
+  test("a marca escolhida e o texto escrito não se perdem", async ({ page }) => {
+    const soltar = await semJavaScript(page);
+    await page.goto("assistente/", { waitUntil: "commit" });
+    await page.getByLabel("Marca", { exact: true }).selectOption("Toyota");
+    await page.getByLabel("Que peça é?").fill("grelha da frente");
+    soltar();
+    await expect(page.getByLabel("Modelo", { exact: true })).toBeEnabled();
+    await expect(page.getByLabel("Marca", { exact: true })).toHaveValue("Toyota");
+    await page.getByLabel("Modelo", { exact: true }).selectOption("Hilux");
+    await page.getByLabel("Ano").fill("2015");
+    const { texto } = lerWhatsApp(await page.getByRole("link", { name: "Perguntar no WhatsApp" }).getAttribute("href"));
+    expect(texto).toContain("Toyota Hilux 2015");
+    expect(texto).toContain("grelha da frente");
+  });
+
+  test("o toque em Juntar conta, e só uma vez", async ({ page }) => {
+    const soltar = await semJavaScript(page);
+    await page.goto("pecas/pastilhas-travao/", { waitUntil: "commit" });
+    const juntar = page.getByRole("button", { name: "Juntar à encomenda", exact: true });
+    await juntar.click();
+    await juntar.click();
+    soltar();
+    await expect(page.getByRole("link", { name: "Ver encomenda", exact: true })).toBeVisible();
+    await expect(page.getByRole("group", { name: "Quantidade de Pastilhas de travão" })).toHaveText("1");
+  });
+
+  test("a pesquisa segue para o catálogo mesmo sem JavaScript", async ({ page }) => {
+    await semJavaScript(page);
+    await page.goto("./", { waitUntil: "commit" });
+    await page.getByRole("combobox", { name: "Que peça procura?" }).fill("pastilhas");
+    await page.getByRole("combobox", { name: "Que peça procura?" }).press("Enter");
+    await expect(page).toHaveURL(/\/catalogo\/\?q=pastilhas$/, { timeout: 5000 });
+  });
 });

@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import type { ReactNode } from "react";
+import { AntesDeCarregar } from "@/componentes/AntesDeCarregar";
+import { APONTAR } from "@/componentes/apontar";
 import { Avisos } from "@/componentes/Avisos";
 import { BarraInferior } from "@/componentes/BarraInferior";
 import { FaixaDemonstracao } from "@/componentes/FaixaDemonstracao";
+import { FormasDaMarca } from "@/componentes/marca/FormasDaMarca";
 import { DialogoPesquisa } from "@/componentes/pesquisa/DialogoPesquisa";
 import { Rodape } from "@/componentes/Rodape";
 import { Topo } from "@/componentes/Topo";
@@ -48,6 +51,8 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-AO" className={`${titulos.variable} ${texto.variable}`} data-scroll-behavior="smooth">
       <body>
+        <script dangerouslySetInnerHTML={{ __html: APONTAR }} />
+        <FormasDaMarca />
         <a href="#conteudo" className="botao botao-tinta fixed top-2 left-2 z-60 -translate-y-24 focus:translate-y-0">Saltar para o conteúdo</a>
         <FaixaDemonstracao />
         <Topo />
@@ -56,6 +61,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         <BarraInferior />
         <DialogoPesquisa />
         <Avisos />
+        <AntesDeCarregar />
       </body>
     </html>
   );

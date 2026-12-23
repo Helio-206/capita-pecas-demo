@@ -1,12 +1,12 @@
-import { z } from "zod";
+import * as z from "zod/mini";
 import { normalizar } from "./texto";
 
 export const esquemaViatura = z.object({
-  marca: z.string().max(40),
-  modelo: z.string().max(40),
-  ano: z.string().max(4),
+  marca: z.string().check(z.maxLength(40)),
+  modelo: z.string().check(z.maxLength(40)),
+  ano: z.string().check(z.maxLength(4)),
   motor: z.enum(["", "gasolina", "gasóleo"]),
-  chassi: z.string().max(17),
+  chassi: z.string().check(z.maxLength(17)),
 });
 export type Viatura = z.infer<typeof esquemaViatura>;
 export type Marca = { nome: string; modelos: string[] };

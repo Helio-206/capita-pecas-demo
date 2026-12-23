@@ -1,62 +1,66 @@
-import { z } from "zod";
+// zod/mini valida o mesmo que o Zod completo e pesa muito menos no telemóvel de quem compra.
+import * as z from "zod/mini";
 
-const identificador = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use só letras minúsculas, números e hífenes.");
+const identificador = z.string().check(z.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use só letras minúsculas, números e hífenes."));
 const data = z.iso.date("use uma data no formato AAAA-MM-DD.");
-const hora = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use uma hora no formato 08:00.");
+const hora = z.string().check(z.regex(/^([01]\d|2[0-3]):[0-5]\d$/, "use uma hora no formato 08:00."));
+const texto = (minimo: number, aviso?: string) => z.string().check(z.minLength(minimo, aviso));
+const curto = (maximo: number) => z.string().check(z.maxLength(maximo));
 
 /** De onde vem a informação de cada artigo. É isto que separa o que é real do que é exemplo. */
 export const ORIGENS = ["publicado", "anunciado", "exemplo"] as const;
 
 export const esquemaProduto = z.object({
   id: identificador,
-  referencia: z.string().trim().min(3, "escreva pelo menos 3 caracteres.").max(40, "use no máximo 40 caracteres."),
-  nome: z.string().trim().min(2, "escreva pelo menos 2 letras.").max(80, "use no máximo 80 letras."),
-  categoria: z.string().min(1, "escolha uma categoria."),
-  tipo: z.string().min(1, "escolha um tipo de peça."),
-  resumo: z.string().trim().max(140, "use no máximo 140 letras."),
-  descricao: z.string().trim().max(1200, "use no máximo 1200 letras."),
-  sinais: z.array(z.string().max(200)).max(8),
-  confirmar: z.array(z.string().max(200)).max(8),
-  sinonimos: z.array(z.string().max(60)).max(20),
-  imagens: z.array(z.string().min(1)).min(1, "escolha pelo menos uma imagem.").max(6),
-  preco: z.number("use um número maior do que zero, ou deixe vazio.").positive("use um número maior do que zero, ou deixe vazio.").max(999_999_999, "o valor é demasiado alto.").nullable(),
-  precoPublicadoEm: data.nullable(),
+  referencia: z.string().check(z.trim(), z.minLength(3, "escreva pelo menos 3 caracteres."), z.maxLength(40, "use no máximo 40 caracteres.")),
+  nome: z.string().check(z.trim(), z.minLength(2, "escreva pelo menos 2 letras."), z.maxLength(80, "use no máximo 80 letras.")),
+  categoria: texto(1, "escolha uma categoria."),
+  tipo: texto(1, "escolha um tipo de peça."),
+  resumo: z.string().check(z.trim(), z.maxLength(140, "use no máximo 140 letras.")),
+  descricao: z.string().check(z.trim(), z.maxLength(1200, "use no máximo 1200 letras.")),
+  sinais: z.array(curto(200)).check(z.maxLength(8)),
+  confirmar: z.array(curto(200)).check(z.maxLength(8)),
+  sinonimos: z.array(curto(60)).check(z.maxLength(20)),
+  imagens: z.array(texto(1)).check(z.minLength(1, "escolha pelo menos uma imagem."), z.maxLength(6)),
+  preco: z.nullable(z.number("use um número maior do que zero, ou deixe vazio.").check(z.positive("use um número maior do que zero, ou deixe vazio."), z.maximum(999_999_999, "o valor é demasiado alto."))),
+  precoPublicadoEm: z.nullable(data),
   origem: z.enum(ORIGENS),
-  viaturas: z.array(z.object({ marca: z.string().min(1), modelo: z.string().min(1) })).max(40),
+  viaturas: z.array(z.object({ marca: texto(1), modelo: texto(1) })).check(z.maxLength(40)),
   destaque: z.boolean(),
 });
 export type Produto = z.infer<typeof esquemaProduto>;
 
 export const esquemaCategoria = z.object({
   id: identificador,
-  nome: z.string().min(2),
+  nome: texto(2),
   grupo: z.enum(["motores", "pecas", "acessorios"]),
   resumo: z.string(),
-  imagem: z.string().min(1),
-  tipos: z.array(z.object({ id: identificador, nome: z.string().min(2) })).min(1),
+  imagem: texto(1),
+  tipos: z.array(z.object({ id: identificador, nome: texto(2) })).check(z.minLength(1)),
 });
 export type Categoria = z.infer<typeof esquemaCategoria>;
 
 export const esquemaCatalogo = z.object({
   versao: z.literal(1),
-  categorias: z.array(esquemaCategoria).min(1),
-  produtos: z.array(esquemaProduto).min(1),
+  categorias: z.array(esquemaCategoria).check(z.minLength(1)),
+  produtos: z.array(esquemaProduto).check(z.minLength(1)),
 });
 export type Catalogo = z.infer<typeof esquemaCatalogo>;
 
 export const esquemaLoja = z.object({
   versao: z.literal(1),
-  nome: z.string().min(2, "escreva o nome da loja."),
-  actividade: z.string().min(2),
-  lema: z.string().min(2),
+  nome: texto(2, "escreva o nome da loja."),
+  actividade: texto(2),
+  lema: texto(2),
   consultadoEm: data,
-  indicativo: z.string().regex(/^\d{1,3}$/),
+  indicativo: z.string().check(z.regex(/^\d{1,3}$/)),
   telefones: z.array(z.object({
-    numero: z.string().regex(/^9\d{2} \d{3} \d{3}$/, "escreva nove algarismos, por exemplo 939 129 152."),
+    numero: z.string().check(z.regex(/^9\d{2} \d{3} \d{3}$/, "escreva nove algarismos, por exemplo 939 129 152.")),
     whatsapp: z.boolean(),
-  })).min(1, "indique pelo menos um telefone."),
-  morada: z.object({ linhas: z.array(z.string().min(2)).min(1, "escreva a morada."), referencia: z.string(), mapa: z.string() }),
-  horario: z.array(z.object({ dias: z.array(z.number().int().min(0).max(6)).min(1), abre: hora, fecha: hora }).refine((t) => t.abre < t.fecha, "a hora de fecho tem de ser depois da abertura.")),
+  })).check(z.minLength(1, "indique pelo menos um telefone.")),
+  morada: z.object({ linhas: z.array(texto(2)).check(z.minLength(1, "escreva a morada.")), referencia: z.string(), mapa: z.string() }),
+  horario: z.array(z.object({ dias: z.array(z.int().check(z.minimum(0), z.maximum(6))).check(z.minLength(1)), abre: hora, fecha: hora })
+    .check(z.refine((t) => t.abre < t.fecha, "a hora de fecho tem de ser depois da abertura."))),
   redes: z.array(z.object({ nome: z.string(), etiqueta: z.string(), url: z.url() })),
   servicos: z.array(z.object({ id: identificador, titulo: z.string(), texto: z.string(), estado: z.enum(["anunciado", "brevemente"]), publicadoEm: data })),
 });
@@ -64,7 +68,7 @@ export type Loja = z.infer<typeof esquemaLoja>;
 
 export const esquemaViaturas = z.object({
   versao: z.literal(1),
-  marcas: z.array(z.object({ nome: z.string().min(2), modelos: z.array(z.string().min(1)).min(1) })).min(1),
+  marcas: z.array(z.object({ nome: texto(2), modelos: z.array(texto(1)).check(z.minLength(1)) })).check(z.minLength(1)),
 });
 
 export type ErroDados = { onde: string; mensagem: string };

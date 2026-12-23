@@ -1,4 +1,4 @@
-import type { z } from "zod";
+import type { ZodMiniType } from "zod/mini";
 
 type Memoria = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -12,7 +12,7 @@ export type Armazem<T> = {
 };
 
 /** Pequeno estado global guardado no telemóvel, validado sempre que é lido. */
-export function criarArmazem<T>({ chave, esquema, inicial, memoria }: { chave: string; esquema: z.ZodType<T>; inicial: T; memoria: () => Memoria }): Armazem<T> {
+export function criarArmazem<T>({ chave, esquema, inicial, memoria }: { chave: string; esquema: ZodMiniType<T>; inicial: T; memoria: () => Memoria }): Armazem<T> {
   const ouvintes = new Set<() => void>();
   let valor: T | undefined;
 

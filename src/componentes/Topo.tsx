@@ -11,7 +11,7 @@ import { RodaDaEncomenda } from "./RodaDaEncomenda";
 
 const LIGACOES = [
   { href: "/catalogo/", nome: "Catálogo" },
-  { href: "/assistente/", nome: "Consultar por viatura" },
+  { href: "/assistente/", nome: "Consultar por viatura", curto: "Viatura" },
   { href: "/#loja", nome: "Onde estamos" },
 ];
 
@@ -27,12 +27,12 @@ export function Topo() {
         </Link>
         <nav aria-label="Principal" className="hidden h-full md:block">
           <ul className="flex h-full">
-            {LIGACOES.map(({ href, nome }) => {
+            {LIGACOES.map(({ href, nome, curto }) => {
               const aqui = href !== "/#loja" && caminho.startsWith(href);
               return (
                 <li key={href} className="relative">
-                  <Link href={href} aria-current={aqui ? "page" : undefined} className="flex h-full items-center px-3 font-semibold hover:text-vermelho-2 lg:px-4">
-                    {nome}
+                  <Link href={href} aria-current={aqui ? "page" : undefined} className="flex h-full items-center px-3 font-semibold whitespace-nowrap hover:text-vermelho-2 lg:px-4">
+                    {curto ? <><span className="lg:hidden">{curto}</span><span className="hidden lg:inline">{nome}</span></> : nome}
                   </Link>
                   {aqui && <span aria-hidden="true" className="dente absolute top-0 left-1/2 -translate-x-1/2" />}
                 </li>

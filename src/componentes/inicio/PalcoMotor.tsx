@@ -8,7 +8,6 @@ import motor from "@/gerado/motor.json";
 import { Icone } from "../Icone";
 import { Engrenagem } from "../marca/Engrenagem";
 import { ABERTURA, ANEL_FECHADO, anelDe, CAIXA_ABERTA, camada, MARGEM_CHAMADAS, PECAS_DO_MOTOR } from "./pecasDoMotor";
-import "./palco.css";
 
 const limitar = (n: number, min = 0, max = 1) => Math.min(max, Math.max(min, n));
 const suave = (n: number) => { const x = limitar(n); return x * x * (3 - 2 * x); };
