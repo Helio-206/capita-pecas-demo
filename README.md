@@ -2,6 +2,12 @@
 
 Demonstração de uma loja digital para a Capita Peças Comercial, loja de motores, peças e acessórios automóveis em Luanda. **Não é o site oficial.** Não foi encomendada nem aprovada pela Capita.
 
+**Abrir a demonstração:** <https://helio-206.github.io/capita-pecas-demo/>
+
+![Cinco ecrãs de telemóvel: início, motor aberto com peças numeradas, pesquisa, mensagem pronta para o WhatsApp e pedidos do lado da loja](docs/capturas/telemovel.jpg)
+
+![Quatro ecrãs de computador: início, motor aberto com os pistões escolhidos, encomenda completa e pedidos arrumados por estado](docs/capturas/computador.jpg)
+
 Quem compra escolhe a peça, diz qual é a viatura e o pedido abre no WhatsApp já escrito. Quem vende recebe tudo de uma vez: peça, referência, quantidade, viatura e entrega.
 
 ## O que faz

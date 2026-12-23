@@ -7,6 +7,7 @@ Resultado da última bateria completa, a 23 de Dezembro de 2026, sobre a versão
 | Tipos (TypeScript) e regras de código (ESLint) | Sem erros nem avisos |
 | Testes das regras (Vitest) | 224 passaram, 0 falharam |
 | Testes no navegador (Playwright, Chromium), em telemóvel, tablet e computador | 287 passaram, 0 falharam. Outros 37 não correram, porque são próprios de outro tamanho de ecrã |
+| Os mesmos testes, contra o site publicado | 287 passaram, 0 falharam |
 | Compilação de produção | Sem erros |
 | Percurso de compra noutros navegadores | Chrome 104, Chrome 106 e WebKit (o motor do Safari): 13 passos em 13 |
 | Ligações dentro do site | 535 endereços seguidos em 62 páginas, nenhum partido |
