@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, test } from "./apoio";
+import { expect, pedir, test } from "./apoio";
 
 const pesquisa = (page: Page) => page.getByRole("combobox", { name: "Que peça procura?" }).first();
 
@@ -53,13 +53,14 @@ test("o motor abre com o deslizar da página e cada número leva à peça", asyn
   await expect(page).toHaveURL(/\/pecas\/cambota\/$/);
 });
 
-test("cada um dos catorze números do motor leva à peça com esse nome", async ({ page, request }) => {
+test("cada um dos catorze números do motor leva à peça com esse nome", async ({ page }) => {
   await page.goto("./");
   const fichas = await page.locator(".fichas").getByRole("link").evaluateAll((as) => as.map((a) => ({ nome: a.textContent!.replace(/^\d+|Ver$/g, "").trim(), href: (a as HTMLAnchorElement).href })));
   expect(fichas).toHaveLength(14);
   const raizes = (t: string) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().split(/[^a-z]+/).filter((p) => p.length >= 4).map((p) => p.slice(0, 4));
-  for (const { nome, href } of fichas) {
-    const html = (await (await request.get(href)).text()).replace(/<!--.*?-->/g, "");
+  const paginas = await pedir(page, fichas.map((f) => f.href));
+  for (const [i, { nome, href }] of fichas.entries()) {
+    const html = paginas[i]!.html.replace(/<!--.*?-->/g, "");
     const titulos = [...html.matchAll(href.includes("/pecas/") ? /<h1[^>]*>(.*?)<\/h1>/gs : /<h[23][^>]*>(.*?)<\/h[23]>/gs)].map((m) => m[1]!.replace(/<[^>]+>/g, " ")).join(" ");
     expect(raizes(titulos).some((r) => raizes(nome).includes(r)), `${nome} leva a ${href}, com o título ${titulos.slice(0, 60)}`).toBe(true);
   }

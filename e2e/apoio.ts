@@ -28,6 +28,10 @@ export const artigos = (page: Page) => page.getByRole("region", { name: "Artigos
 export const contagem = (page: Page) => artigos(page).getByRole("status").first();
 export const cartao = (page: Page, nome: string) => artigos(page).getByRole("article").filter({ has: page.getByRole("link", { name: nome, exact: true }) });
 
+/** Páginas pedidas pelo próprio navegador, para o teste valer também contra o site publicado. */
+export const pedir = (page: Page, enderecos: string[]) =>
+  page.evaluate((lista) => Promise.all(lista.map(async (e) => { const r = await fetch(e); return { estado: r.status, html: await r.text() }; })), enderecos);
+
 /** Junta artigos à encomenda a partir das respectivas páginas. */
 export async function juntar(page: Page, ...ids: string[]) {
   for (const id of ids) {

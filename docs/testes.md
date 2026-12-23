@@ -6,34 +6,35 @@ Resultado da última bateria completa, a 23 de Dezembro de 2026, sobre a versão
 | --- | --- |
 | Tipos (TypeScript) e regras de código (ESLint) | Sem erros nem avisos |
 | Testes das regras (Vitest) | 224 passaram, 0 falharam |
-| Testes no navegador (Playwright, Chromium), em telemóvel, tablet e computador | 284 passaram, 0 falharam. Os 37 que ficam de fora só fazem sentido noutro tamanho |
+| Testes no navegador (Playwright, Chromium), em telemóvel, tablet e computador | 287 passaram, 0 falharam. Outros 37 não correram, porque são próprios de outro tamanho de ecrã |
 | Compilação de produção | Sem erros |
 | Percurso de compra noutros navegadores | Chrome 104, Chrome 106 e WebKit (o motor do Safari): 13 passos em 13 |
-| Ligações dentro do site | 392 endereços seguidos, nenhum partido |
+| Ligações dentro do site | 535 endereços seguidos em 62 páginas, nenhum partido |
 
 ## Desempenho
 
-Lighthouse, com telemóvel e rede móvel lenta simulados.
+Lighthouse, com telemóvel e rede móvel lenta simulados. O início é a mediana de cinco medições.
 
 | Página | Desempenho | Acessibilidade | Boas práticas |
 | --- | --- | --- | --- |
 | Início | 98 | 100 | 100 |
-| Catálogo | 96 | 100 | 100 |
+| Catálogo | 98 | 100 | 100 |
 | Página da peça | 99 | 100 | 100 |
-| Encomenda | 92 | 100 | 100 |
-| Administração | 97 | 100 | 100 |
+| Encomenda | 95 | 100 | 100 |
+| Administração | 100 | 100 | 100 |
 
 A nota de SEO fica baixa de propósito: enquanto for demonstração, o site pede aos motores de busca que não o mostrem.
 
 ## O que os testes cobrem
 
-- **Início:** pesquisa imediata, motor que abre e fecha com o toque, com o teclado e ao deslizar, ligação de cada número à peça certa.
+- **Início:** pesquisa imediata, motor que abre ao deslizar a página ou com o botão, ligação de cada um dos catorze números à peça certa, horário com a hora de Luanda.
 - **Catálogo:** pesquisa com erros de escrita, sem acentos, no plural e com a viatura na mesma frase; filtros, ordenação, endereço partilhável, estado sem resultados.
 - **Consulta por viatura:** marca, modelo, ano e referência. Verifica também que o site nunca diz que uma peça serve.
-- **Encomenda:** juntar, mudar quantidades, retirar, anular, e tudo guardado depois de fechar o navegador.
+- **Encomenda:** juntar, mudar quantidades, retirar, repor, e tudo guardado depois de fechar a página.
 - **Mensagem do WhatsApp:** número da loja, artigos, quantidades, preços, viatura e entrega, lidos na própria ligação. Nada é enviado.
 - **Administração:** pedidos por estado, artigos, preços, fotografias, contactos, exportar e importar.
-- **Todas as páginas:** nenhum erro na consola, nenhuma imagem em falta, nenhum pedido a servidores de fora, nada a sair do ecrã entre 320 e 1440 pixels, letras ao dobro do tamanho, uso só com o teclado, movimento reduzido e regras de acessibilidade WCAG 2.2 AA (axe).
+- **Todas as páginas:** nenhum erro na consola, nenhuma imagem em falta, nenhum pedido a servidores de fora, nada a sair do ecrã nos três tamanhos e com as letras ao dobro, regras de acessibilidade WCAG 2.2 AA (axe).
+- **Situações difíceis:** telemóveis de 320 píxeis, telemóvel deitado, uso só com o teclado, movimento reduzido, e toques feitos antes de a página acabar de carregar.
 
 ## O que não foi testado
 

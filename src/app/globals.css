@@ -234,6 +234,8 @@ dialog[open]::backdrop { animation: escurece 0.25s ease-out; }
 .abre { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.55s var(--ease-mola); }
 .abre > div { overflow: hidden; min-height: 0; margin-inline: -0.25rem; padding-inline: 0.25rem; }
 .abre[data-aberto="true"] { grid-template-rows: 1fr; }
+/* Com "hidden", escrever a meio da abertura deslocava o conteúdo por dentro e o clique falhava o botão. "clip" não desloca. */
+@supports (overflow: clip) { .abre > div { overflow: clip; } }
 
 /* Espaço reservado enquanto a página lê o que está guardado no telemóvel. */
 .espera { background: linear-gradient(100deg, var(--color-bancada) 35%, #f0f3f6 50%, var(--color-bancada) 65%) 0 0 / 220% 100%; animation: espera 1.3s ease-in-out infinite; }

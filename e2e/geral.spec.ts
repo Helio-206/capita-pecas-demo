@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
 import catalogo from "../dados/catalogo.json" with { type: "json" };
-import { cartao, expect, juntar, lerWhatsApp, test } from "./apoio";
+import { cartao, expect, juntar, lerWhatsApp, pedir, test } from "./apoio";
 
 const PAGINAS = ["./", "catalogo/", "catalogo/travoes/", "pecas/alternador/", "pecas/tubo-agua-celerio/", "assistente/", "encomenda/", "administracao/", "administracao/#artigos", "administracao/#loja", "sobre-a-demonstracao/"];
 
@@ -79,9 +79,11 @@ test("as janelas de pesquisa e de edição também cumprem as regras de acessibi
   expect(procura.violations.map((v) => v.id)).toEqual([]);
 });
 
-test("cada artigo do catálogo tem a sua página", async ({ request }) => {
-  const respostas = await Promise.all(catalogo.produtos.map(async (p) => [p.id, (await request.get(`pecas/${p.id}/`)).status()] as const));
-  expect(respostas.filter(([, estado]) => estado !== 200)).toEqual([]);
+test("cada artigo do catálogo tem a sua página", async ({ page }) => {
+  await page.goto("./");
+  const paginas = await pedir(page, catalogo.produtos.map((p) => `pecas/${p.id}/`));
+  expect(paginas).toHaveLength(catalogo.produtos.length);
+  expect(catalogo.produtos.filter((p, i) => paginas[i]!.estado !== 200 || !paginas[i]!.html.includes(p.referencia)).map((p) => p.id)).toEqual([]);
 });
 
 test("um endereço que não existe mostra o caminho de volta", async ({ page }) => {

@@ -77,6 +77,18 @@ test("uma mensagem que não é um pedido não entra, e diz-se o que falta", asyn
   await expect(page.getByRole("article")).toHaveCount(3);
 });
 
+test("começar a escrever enquanto o painel ainda abre não o empurra para fora do sítio", async ({ page }) => {
+  await page.goto("administracao/");
+  const campo = page.getByLabel("Mensagem recebida no WhatsApp");
+  const caixa = page.locator(".abre > div");
+  await caixa.evaluate((c) => c.addEventListener("scroll", () => { document.title = `empurrado ${c.scrollTop}`; }));
+  await page.getByRole("button", { name: "Colar uma mensagem" }).click();
+  await campo.pressSequentially("Bom dia");
+  await expect(campo).toHaveValue("Bom dia");
+  await page.locator(".abre").evaluate((a) => Promise.all(a.getAnimations().map((x) => x.finished)));
+  await expect(page).not.toHaveTitle(/empurrado/);
+});
+
 test("os separadores andam com as setas e o endereço diz qual está aberto", async ({ page }) => {
   await page.goto("administracao/");
   await page.getByRole("tab", { name: "Pedidos" }).focus();
